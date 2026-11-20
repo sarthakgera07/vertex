@@ -1,0 +1,21 @@
+# Old build/scratch Python scripts
+*.py
+
+# PowerShell setup scripts
+*.ps1
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Old stitch/prototype folders
+stitch_vertex_digital_agency/

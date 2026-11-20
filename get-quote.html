@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Request a Quote | Vertex Digital Agency</title>
+  <meta name="description" content="Request a free custom digital marketing proposal and quote from Vertex Digital Agency. Boost your brand online with SEO, PPC, Website Development, and Social Media Marketing."/>
+  
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="stylesheet" href="style.css"/>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dim": "#070406",
+            "surface-low": "#12070b",
+            "surface-lowest": "#040103",
+            "surface-container": "#1c090f",
+            "surface-high": "#200a12",
+            "primary": "#e60023",
+            "primary-bright": "#ff1a3d",
+            "secondary": "#ff4d4d",
+            "tertiary": "#ff8000",
+            "on-surface": "#ffffff",
+            "on-surface-variant": "#d0c0c6",
+          },
+          fontFamily: {
+            display: ["Montserrat", "sans-serif"],
+            body: ["Inter", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#070406] text-white font-body selection:bg-primary/50 selection:text-white">
+
+  <!-- Floating Toast Notifications Container -->
+  <div id="toast-container"></div>
+
+  
+
+  <!-- Header Navigation -->
+  <header class="sticky top-0 w-full glass-nav z-50">
+    <div class="flex justify-between items-center w-full px-6 md:px-12 py-3.5 max-w-7xl mx-auto">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex flex-col group items-start">
+        <div class="font-display text-2xl md:text-3xl font-light tracking-[0.25em] text-white leading-none uppercase">
+          VERTEX<span class="text-primary font-bold">.</span>
+        </div>
+        <div class="text-[8.5px] md:text-[9.5px] uppercase tracking-[0.22em] text-primary font-bold mt-1 text-center w-full">
+          Innovating Digital Age
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu Links -->
+      <nav class="hidden lg:flex items-center gap-7">
+        <a href="index.html#hero" class="nav-link">HOME</a>
+        <a href="index.html#services" class="nav-link">SERVICES</a>
+        <a href="index.html#work-with-us" class="nav-link">WORK WITH US</a>
+        <a href="index.html#why-choose-us" class="nav-link">WHY US</a>
+        <a href="index.html#contact" class="nav-link">CONTACT US</a>
+        <a href="index.html#faqs" class="nav-link">FAQS</a>
+      </nav>
+
+      <!-- Right Header Actions -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="get-quote.html" class="btn-red-filled">
+          GET A QUOTE
+        </a>
+        <a href="tel:9354500183" class="btn-red-pill text-xs">
+          <span class="material-symbols-outlined text-sm">call</span> 9354500183
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="lg:hidden text-primary p-2 focus:outline-none" aria-label="Toggle Navigation Menu">
+        <span class="material-symbols-outlined text-3xl">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-surface-low border-b border-primary/20 px-6 py-6 space-y-4">
+      <a href="index.html#hero" class="block text-white font-bold text-base">HOME</a>
+      <a href="index.html#services" class="block text-white font-bold text-base">SERVICES</a>
+      <a href="index.html#work-with-us" class="block text-white font-bold text-base">WORK WITH US</a>
+      <a href="index.html#why-choose-us" class="block text-white font-bold text-base">WHY US</a>
+      <a href="index.html#contact" class="block text-white font-bold text-base">CONTACT US</a>
+      <a href="index.html#faqs" class="block text-white font-bold text-base">FAQS</a>
+      <div class="pt-4 flex flex-col gap-3">
+        <a href="get-quote.html" class="w-full btn-red-filled py-3 text-center">GET A QUOTE</a>
+        <a href="tel:9354500183" class="w-full btn-red-pill py-3 text-center justify-center">
+          <span class="material-symbols-outlined text-sm">call</span> 9354500183
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- REQUEST A QUOTE HERO SECTION (EXACT SCREENSHOT MATCH) -->
+  <section class="relative min-h-[75vh] flex items-center py-20 px-6 md:px-12 bg-[#070406] border-b border-primary/20 hero-bg-texture">
+    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Left Column: Headline & Subtext -->
+      <div class="lg:col-span-6 space-y-6">
+        <h1 class="font-display font-black text-4xl sm:text-5xl md:text-6xl text-white tracking-tight leading-tight">
+          Request a Quote
+        </h1>
+
+        <p class="text-gray-300 text-base md:text-lg leading-relaxed font-normal max-w-xl">
+          Boost your brand online with our digital services! We'll help you get noticed on search engines, run ads that get clicks, and market your brand effectively. Let's work together to make your digital dreams a reality! Request a Quote now.
+        </p>
+      </div>
+
+      <!-- Right Column: Bright Red "Get a Free Quote" Form Container (Exact Screenshot Match) -->
+      <div class="lg:col-span-6">
+        <div class="bg-[#e60023] rounded-2xl p-6 md:p-8 shadow-2xl border border-primary/40">
+          <h2 class="font-display font-black text-2xl md:text-3xl text-white text-center mb-6 tracking-tight">
+            Get a Free Quote
+          </h2>
+
+          <form id="quoteForm" class="space-y-4" onsubmit="handleFormSubmit(event)">
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <input 
+                  type="text" id="f-name"
+                  required 
+                  placeholder="Name *" 
+                  class="w-full bg-white text-gray-900 placeholder-gray-500 rounded-md px-4 py-3 text-sm font-medium border-0 focus:ring-2 focus:ring-black"
+                />
+              </div>
+              <div>
+                <input 
+                  type="tel" id="f-phone"
+                  required 
+                  placeholder="Phone *" 
+                  class="w-full bg-white text-gray-900 placeholder-gray-500 rounded-md px-4 py-3 text-sm font-medium border-0 focus:ring-2 focus:ring-black"
+                />
+              </div>
+            </div>
+
+            <div>
+              <input 
+                type="email" id="f-email"
+                required 
+                placeholder="Email *" 
+                class="w-full bg-white text-gray-900 placeholder-gray-500 rounded-md px-4 py-3 text-sm font-medium border-0 focus:ring-2 focus:ring-black"
+              />
+            </div>
+
+            <div>
+              <input 
+                type="text" id="f-company"
+                required 
+                placeholder="Company Name *" 
+                class="w-full bg-white text-gray-900 placeholder-gray-500 rounded-md px-4 py-3 text-sm font-medium border-0 focus:ring-2 focus:ring-black"
+              />
+            </div>
+
+            <div>
+              <textarea 
+                id="f-message"
+                rows="4" 
+                placeholder="Message" 
+                class="w-full bg-white text-gray-900 placeholder-gray-500 rounded-md px-4 py-3 text-sm font-medium border-0 focus:ring-2 focus:ring-black"
+              ></textarea>
+            </div>
+
+            <div class="pt-2">
+              <button 
+                type="submit" id="f-submit"
+                class="w-full bg-white hover:bg-gray-100 text-black font-extrabold text-sm py-3.5 px-8 rounded-md shadow-lg font-display uppercase tracking-wider transition-all"
+              >
+                Submit
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SLEEK, COMPACT PRE-FOOTER CTA CARD & COMPREHENSIVE MEGA FOOTER WITH ABOUT & DELHI OFFICE CARDS -->
+  <section class="bg-[#040103] pt-14 pb-10 text-white border-t border-primary/20">
+    
+    <!-- 1. COMPACT RED PRE-FOOTER CTA CARD -->
+    <div class="max-w-5xl mx-auto px-6 md:px-12 mb-14">
+      <div class="bg-[#e60023] rounded-2xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden flex flex-col items-start justify-center space-y-4">
+        
+        <h2 class="font-display font-black text-2xl sm:text-3xl md:text-4xl text-white tracking-tight leading-tight">
+          Grow Your Business With Delhi's Top Digital Marketing Agency.
+        </h2>
+
+        <p class="text-white/90 text-sm md:text-base font-normal max-w-2xl leading-relaxed">
+          Expert SEO, Google Ads, social media marketing, and website solutions designed to generate measurable business growth.
+        </p>
+
+        <!-- Compact CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center gap-3 pt-1 w-full sm:w-auto">
+          <a href="get-quote.html" class="w-full sm:w-auto bg-black hover:bg-gray-900 text-white font-extrabold px-6 py-3 rounded-full text-xs shadow-lg transition-all text-center">
+            Book a Consultation
+          </a>
+          <a href="get-quote.html" class="w-full sm:w-auto bg-transparent border-2 border-white hover:bg-white hover:text-[#e60023] text-white font-extrabold px-6 py-3 rounded-full text-xs transition-all text-center">
+            Send My Free Proposal
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 2. COMPACT MEGA FOOTER LINKS -->
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      
+      <!-- Brand Logo Header -->
+      <div class="flex items-center gap-2 mb-8 border-b border-white/10 pb-4">
+        <a href="index.html" class="flex flex-col group items-start">
+        <div class="font-display text-2xl md:text-3xl font-light tracking-[0.25em] text-white leading-none uppercase">
+          VERTEX<span class="text-primary font-bold">.</span>
+        </div>
+        <div class="text-[8.5px] md:text-[9.5px] uppercase tracking-[0.22em] text-primary font-bold mt-1 text-center w-full">
+          Innovating Digital Age
+        </div>
+      </a>
+      </div>
+
+            <!-- 6 COLUMNS OF UPDATED ACTIVE SERVICE LINKS -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 mb-16 text-[11px]">
+        
+        <!-- Column 1: SOCIAL MEDIA -->
+        <div class="space-y-2">
+          <h4 class="font-display font-black text-xs uppercase tracking-wider text-[#e60023] border-b border-primary/30 pb-1 mb-2">
+            <a href="social-media-marketing.html" class="hover:text-white transition-colors">SOCIAL MEDIA</a>
+          </h4>
+          <ul class="space-y-1.5 text-gray-400 font-normal">
+            <li><a href="social-media-marketing.html" class="hover:text-white transition-colors">Social Media Management</a></li>
+            <li><a href="social-media-marketing.html" class="hover:text-white transition-colors">Instagram & FB Marketing</a></li>
+            <li><a href="social-media-marketing.html" class="hover:text-white transition-colors">YouTube Channel Growth</a></li>
+            <li><a href="social-media-marketing.html" class="hover:text-white transition-colors">LinkedIn Outreach</a></li>
+            <li><a href="social-media-marketing.html" class="hover:text-white transition-colors">Content Strategy</a></li>
+            <li><a href="social-media-marketing.html" class="hover:text-white transition-colors">Audience Building</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: SEO SERVICES -->
+        <div class="space-y-2">
+          <h4 class="font-display font-black text-xs uppercase tracking-wider text-[#e60023] border-b border-primary/30 pb-1 mb-2">
+            <a href="seo-services.html" class="hover:text-white transition-colors">SEO SERVICES</a>
+          </h4>
+          <ul class="space-y-1.5 text-gray-400 font-normal">
+            <li><a href="seo-services.html" class="hover:text-white transition-colors">Technical SEO Audits</a></li>
+            <li><a href="seo-services.html" class="hover:text-white transition-colors">On-Page Optimization</a></li>
+            <li><a href="seo-services.html" class="hover:text-white transition-colors">Keyword Research</a></li>
+            <li><a href="seo-services.html" class="hover:text-white transition-colors">Link Building Strategy</a></li>
+            <li><a href="seo-services.html" class="hover:text-white transition-colors">Content Marketing SEO</a></li>
+            <li><a href="seo-services.html" class="hover:text-white transition-colors">Search Ranking Boost</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: WEB DESIGN -->
+        <div class="space-y-2">
+          <h4 class="font-display font-black text-xs uppercase tracking-wider text-[#e60023] border-b border-primary/30 pb-1 mb-2">
+            <a href="website-design-development.html" class="hover:text-white transition-colors">WEB DESIGN</a>
+          </h4>
+          <ul class="space-y-1.5 text-gray-400 font-normal">
+            <li><a href="website-design-development.html" class="hover:text-white transition-colors">Custom Website Design</a></li>
+            <li><a href="website-design-development.html" class="hover:text-white transition-colors">Website Development</a></li>
+            <li><a href="website-design-development.html" class="hover:text-white transition-colors">Mobile Responsive Layouts</a></li>
+            <li><a href="website-design-development.html" class="hover:text-white transition-colors">Landing Page Design</a></li>
+            <li><a href="website-design-development.html" class="hover:text-white transition-colors">Speed Optimization</a></li>
+            <li><a href="website-design-development.html" class="hover:text-white transition-colors">UI / UX Interface Design</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: VIDEO MARKETING -->
+        <div class="space-y-2">
+          <h4 class="font-display font-black text-xs uppercase tracking-wider text-[#e60023] border-b border-primary/30 pb-1 mb-2">
+            <a href="video-marketing-production.html" class="hover:text-white transition-colors">VIDEO MARKETING</a>
+          </h4>
+          <ul class="space-y-1.5 text-gray-400 font-normal">
+            <li><a href="video-marketing-production.html" class="hover:text-white transition-colors">Video Editing & Production</a></li>
+            <li><a href="video-marketing-production.html" class="hover:text-white transition-colors">Social Media Reels Creation</a></li>
+            <li><a href="video-marketing-production.html" class="hover:text-white transition-colors">Brand Storytelling Films</a></li>
+            <li><a href="video-marketing-production.html" class="hover:text-white transition-colors">Product Video Shooting</a></li>
+            <li><a href="video-marketing-production.html" class="hover:text-white transition-colors">Promo & Corporate Videos</a></li>
+            <li><a href="video-marketing-production.html" class="hover:text-white transition-colors">High-Impact Visual Content</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 5: 2D / 3D ADS -->
+        <div class="space-y-2">
+          <h4 class="font-display font-black text-xs uppercase tracking-wider text-[#e60023] border-b border-primary/30 pb-1 mb-2">
+            <a href="motion-3d-ads.html" class="hover:text-white transition-colors">2D / 3D ADS</a>
+          </h4>
+          <ul class="space-y-1.5 text-gray-400 font-normal">
+            <li><a href="motion-3d-ads.html" class="hover:text-white transition-colors">2D Motion Graphics Ads</a></li>
+            <li><a href="motion-3d-ads.html" class="hover:text-white transition-colors">3D Animation Ads</a></li>
+            <li><a href="motion-3d-ads.html" class="hover:text-white transition-colors">Social Video Ad Creatives</a></li>
+            <li><a href="motion-3d-ads.html" class="hover:text-white transition-colors">High-CTR Paid Visuals</a></li>
+            <li><a href="motion-3d-ads.html" class="hover:text-white transition-colors">YouTube Motion Ads</a></li>
+            <li><a href="motion-3d-ads.html" class="hover:text-white transition-colors">Product Launch Animations</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 6: WHATSAPP & EMAIL -->
+        <div class="space-y-2">
+          <h4 class="font-display font-black text-xs uppercase tracking-wider text-[#e60023] border-b border-primary/30 pb-1 mb-2">
+            <a href="whatsapp-email-marketing.html" class="hover:text-white transition-colors">WHATSAPP & EMAIL</a>
+          </h4>
+          <ul class="space-y-1.5 text-gray-400 font-normal">
+            <li><a href="whatsapp-email-marketing.html" class="hover:text-white transition-colors">WhatsApp Broadcasts</a></li>
+            <li><a href="whatsapp-email-marketing.html" class="hover:text-white transition-colors">Targeted Email Sequences</a></li>
+            <li><a href="whatsapp-email-marketing.html" class="hover:text-white transition-colors">Customer Retargeting</a></li>
+            <li><a href="whatsapp-email-marketing.html" class="hover:text-white transition-colors">Lead Nurturing Campaigns</a></li>
+            <li><a href="whatsapp-email-marketing.html" class="hover:text-white transition-colors">Automated Messaging</a></li>
+            <li><a href="whatsapp-email-marketing.html" class="hover:text-white transition-colors">High Open-Rate Campaigns</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- 3. ABOUT & DELHI OFFICE SUB-FOOTER CARDS -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12 items-start">
+        
+        <!-- Left: About Card -->
+        <div class="lg:col-span-7 bg-surface-low border border-white/10 p-6 md:p-8 rounded-2xl">
+          <h4 class="font-display font-bold text-base text-[#e60023] mb-3">About</h4>
+          <p class="text-gray-300 text-xs md:text-sm leading-relaxed font-normal">Vertex is Delhi's fast-growing digital marketing agency, delivering performance-driven growth through expert SEO, PPC, social media marketing, content production, and custom website development. As a modern digital-first agency, our dedicated team serves ambitious brands across India from our office in Ashram, New Delhi, combining cutting-edge strategy with data-backed execution to help businesses rank higher, generate qualified leads, and scale revenue.</p>
+          
+          <!-- Social Icons Row -->
+          <div class="flex items-center gap-3 pt-6">
+            <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#e60023] border border-white/20 flex items-center justify-center text-white text-xs font-bold transition-all">F</a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#e60023] border border-white/20 flex items-center justify-center text-white text-xs font-bold transition-all">I</a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#e60023] border border-white/20 flex items-center justify-center text-white text-xs font-bold transition-all">In</a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#e60023] border border-white/20 flex items-center justify-center text-white text-xs font-bold transition-all">X</a>
+          </div>
+        </div>
+
+        <!-- Right: Delhi Office & Contact Cards Stack -->
+        <div class="lg:col-span-5 space-y-4">
+          
+          <!-- Delhi Office Card -->
+          <div class="bg-surface-low border border-white/10 p-5 rounded-2xl space-y-3">
+            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-[#e60023]">DELHI OFFICE</h4>
+            <p class="text-gray-300 text-xs leading-relaxed font-normal">
+              166-D, Jeewan Nagar, Ashram, New Delhi - 110014
+            </p>
+            <div class="w-full h-32 rounded-xl overflow-hidden border border-white/10">
+              <iframe 
+                title="Vertex Delhi Office Map"
+                src="https://maps.google.com/maps?q=28.57861,77.257877&hl=en&z=19&output=embed" 
+                class="w-full h-full border-0" 
+                allowfullscreen="" 
+                loading="lazy">
+              </iframe>
+            </div>
+          </div>
+
+          <!-- Contact Us Numbers Card -->
+          <div class="bg-surface-low border border-white/10 p-5 rounded-2xl space-y-1">
+            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-[#e60023]">CONTACT US</h4>
+            <div class="text-gray-300 text-xs font-bold space-y-0.5 pt-1">
+              <div>+91 93545 00183</div>
+              <div>+91 99904 92107</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- 4. BOTTOM PILL POLICY LINKS ROW -->
+      <div class="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+        <div>© 2026 Vertex</div>
+
+        <!-- Pill Links -->
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <a href="#" class="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-xs text-gray-300 transition-colors">About Us</a>
+          <a href="#" class="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-xs text-gray-300 transition-colors">Founder</a>
+          <a href="#" class="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-xs text-gray-300 transition-colors">Blog</a>
+          <a href="#" class="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-xs text-gray-300 transition-colors">Partnerships</a>
+          <a href="#" class="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-xs text-gray-300 transition-colors">Team</a>
+          <a href="#" class="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-xs text-gray-300 transition-colors">Career</a>
+          <a href="#" class="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-xs text-gray-300 transition-colors">Refund Policy</a>
+        </div>
+
+        <div class="flex gap-4 text-xs text-gray-500">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Acceptable Use</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Application Scripts -->
+  <script src="app.js"></script>
+  
+  
+  <!-- Floating WhatsApp Quick Contact Button -->
+  <a href="https://wa.me/919354500183" target="_blank" rel="noopener" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center" title="Chat with Vertex on WhatsApp">
+    <svg class="w-7 h-7 fill-white" viewBox="0 0 24 24">
+      <path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.124.554 4.198 1.607 6.024L.057 24l6.096-1.597A11.956 11.956 0 0012.031 24c6.646 0 12.031-5.385 12.031-12.031S18.677 0 12.031 0zm0 22.012c-1.802 0-3.568-.482-5.112-1.398l-.367-.217-3.797.994 1.012-3.7-.238-.379a9.98 9.98 0 01-1.528-5.273c0-5.529 4.502-10.03 10.03-10.03 5.529 0 10.03 4.501 10.03 10.03 0 5.528-4.501 10.03-10.03 10.03z"/>
+      <path d="M17.534 14.487c-.302-.151-1.785-.881-2.062-.981-.277-.101-.479-.151-.68.151-.202.302-.781.981-.957 1.182-.176.202-.353.227-.655.076-.302-.151-1.276-.47-2.43-1.499-.897-.8-1.503-1.789-1.679-2.091-.176-.302-.019-.465.132-.615.136-.135.302-.353.453-.529.151-.176.202-.302.302-.504.101-.202.05-.378-.025-.529-.076-.151-.68-1.637-.932-2.241-.245-.589-.494-.51-.68-.518l-.58-.008c-.202 0-.529.076-.806.378s-1.058 1.034-1.058 2.522 1.083 2.924 1.234 3.125c.151.202 2.131 3.255 5.164 4.562.721.311 1.285.497 1.724.636.724.23 1.383.197 1.904.12.581-.087 1.785-.731 2.037-1.437.252-.706.252-1.31.176-1.437-.076-.126-.277-.202-.579-.353z"/>
+    </svg>
+  </a>
+  <script src="supabase.js"></script>
+  <script>
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      var btn = document.getElementById('f-submit');
+      btn.disabled = true; btn.textContent = 'Sending...';
+      try {
+        await submitInquiry({
+          name: document.getElementById('f-name').value,
+          phone: document.getElementById('f-phone').value,
+          email: document.getElementById('f-email').value,
+          company: document.getElementById('f-company').value,
+          message: document.getElementById('f-message').value
+        }, 'get-quote');
+        btn.textContent = 'Submitted ✓';
+        e.target.reset();
+        alert('Thank you! We have received your enquiry and will contact you shortly.');
+      } catch(err) {
+        btn.disabled = false; btn.textContent = 'Submit';
+        alert('Something went wrong. Please call us at +91 93545 00183');
+      }
+    }
+  </script>
+</body>
+</html>

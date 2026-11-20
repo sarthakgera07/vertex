@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WhatsApp Marketing | Vertex Digital Agency</title>
+  <meta name="description" content="Vertex delivers high-converting WhatsApp broadcast automation and targeted messaging campaigns for businesses in Delhi NCR."/>
+  
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="stylesheet" href="style.css"/>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dim": "#070406",
+            "surface-low": "#12070b",
+            "surface-lowest": "#040103",
+            "surface-container": "#1c090f",
+            "surface-high": "#200a12",
+            "primary": "#e60023",
+            "primary-bright": "#ff1a3d",
+            "secondary": "#ff4d4d",
+            "tertiary": "#ff8000",
+            "on-surface": "#ffffff",
+            "on-surface-variant": "#d0c0c6",
+          },
+          fontFamily: {
+            display: ["Montserrat", "sans-serif"],
+            body: ["Inter", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#070406] text-white font-body selection:bg-primary/50 selection:text-white">
+
+  <!-- Floating Toast Notifications Container -->
+  <div id="toast-container"></div>
+
+  
+
+  <!-- Header Navigation -->
+  <header class="sticky top-0 w-full glass-nav z-50">
+    <div class="flex justify-between items-center w-full px-6 md:px-12 py-3.5 max-w-7xl mx-auto">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex flex-col group items-start">
+        <div class="font-display text-2xl md:text-3xl font-light tracking-[0.25em] text-white leading-none uppercase">
+          VERTEX<span class="text-primary font-bold">.</span>
+        </div>
+        <div class="text-[8.5px] md:text-[9.5px] uppercase tracking-[0.22em] text-primary font-bold mt-1 text-center w-full">
+          Innovating Digital Age
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu Links -->
+      <nav class="hidden lg:flex items-center gap-7">
+        <a href="index.html#hero" class="nav-link">HOME</a>
+        <a href="index.html#services" class="nav-link text-primary-bright active">SERVICES</a>
+        <a href="index.html#work-with-us" class="nav-link">WORK WITH US</a>
+        <a href="index.html#why-choose-us" class="nav-link">WHY US</a>
+        <a href="index.html#contact" class="nav-link">CONTACT US</a>
+        <a href="index.html#faqs" class="nav-link">FAQS</a>
+      </nav>
+
+      <!-- Right Header Actions -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="get-quote.html" class="btn-red-filled">
+          GET A QUOTE
+        </a>
+        <a href="tel:9354500183" class="btn-red-pill text-xs">
+          <span class="material-symbols-outlined text-sm">call</span> 9354500183
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="lg:hidden text-primary p-2 focus:outline-none" aria-label="Toggle Navigation Menu">
+        <span class="material-symbols-outlined text-3xl">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-surface-low border-b border-primary/20 px-6 py-6 space-y-4">
+      <a href="index.html#hero" class="block text-white font-bold text-base">HOME</a>
+      <a href="index.html#services" class="block text-primary-bright font-bold text-base">SERVICES</a>
+      <a href="index.html#work-with-us" class="block text-white font-bold text-base">WORK WITH US</a>
+      <a href="index.html#why-choose-us" class="block text-white font-bold text-base">WHY US</a>
+      <a href="index.html#contact" class="block text-white font-bold text-base">CONTACT US</a>
+      <a href="index.html#faqs" class="block text-white font-bold text-base">FAQS</a>
+      <div class="pt-4 flex flex-col gap-3">
+        <a href="get-quote.html" class="w-full btn-red-filled py-3 text-center">GET A QUOTE</a>
+        <a href="tel:9354500183" class="w-full btn-red-pill py-3 text-center justify-center">
+          <span class="material-symbols-outlined text-sm">call</span> 9354500183
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- DEDICATED SERVICE HERO SECTION -->
+  <section class="relative min-h-[75vh] flex items-center py-20 px-6 md:px-12 bg-[#070406] border-b border-primary/20 hero-bg-texture">
+    <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <div class="lg:col-span-6 space-y-6">
+        <h1 class="font-display font-black text-3xl sm:text-4xl md:text-5xl text-white tracking-tight leading-tight uppercase">
+          WhatsApp Marketing SERVICES IN DELHI
+        </h1>
+
+        <p class="text-gray-300 text-base md:text-lg leading-relaxed font-normal max-w-xl">
+          Engage customers directly on their favorite messaging app. Vertex builds automated WhatsApp broadcast campaigns, interactive chat flows, order updates, and instant lead nurturing sequences.
+        </p>
+
+        <div class="pt-2 flex flex-col sm:flex-row gap-4">
+          <a href="get-quote.html" class="bg-[#e60023] hover:bg-[#ff1a3d] text-white font-extrabold px-6 py-3.5 rounded-md shadow-lg transition-all flex items-center justify-center gap-2 text-sm uppercase tracking-wider">
+            <span class="material-symbols-outlined text-base">send</span> Request a call back
+          </a>
+          <a href="book-a-free-consultation.html" target="_blank" class="border border-white/30 hover:border-white text-white font-bold px-6 py-3.5 rounded-md transition-all text-center text-sm">
+            Book Free Consultation
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Bright Red Form Container -->
+      <div class="lg:col-span-6">
+        <div class="bg-[#e60023] rounded-2xl p-6 md:p-8 shadow-2xl border border-primary/40">
+          <h2 class="font-display font-black text-xl md:text-2xl text-white text-center mb-6 uppercase tracking-tight">
+            GET FREE QUOTE NOW
+          </h2>
+
+          <form class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <input type="text" required placeholder="Name *" class="w-full bg-white text-gray-900 placeholder-gray-500 rounded-md px-4 py-3 text-sm font-medium border-0 focus:ring-2 focus:ring-black"/>
+              </div>
+              <div>
+                <input type="tel" required placeholder="Phone *" class="w-full bg-white text-gray-900 placeholder-gray-500 rounded-md px-4 py-3 text-sm font-medium border-0 focus:ring-2 focus:ring-black"/>
+              </div>
+            </div>
+            <div>
+              <input type="email" required placeholder="Email *" class="w-full bg-white text-gray-900 placeholder-gray-500 rounded-md px-4 py-3 text-sm font-medium border-0 focus:ring-2 focus:ring-black"/>
+            </div>
+            <div>
+              <input type="text" required placeholder="Company Name *" class="w-full bg-white text-gray-900 placeholder-gray-500 rounded-md px-4 py-3 text-sm font-medium border-0 focus:ring-2 focus:ring-black"/>
+            </div>
+            <div>
+              <textarea rows="3" placeholder="Message" class="w-full bg-white text-gray-900 placeholder-gray-500 rounded-md px-4 py-3 text-sm font-medium border-0 focus:ring-2 focus:ring-black"></textarea>
+            </div>
+            <div class="pt-2">
+              <button type="submit" class="w-full bg-white hover:bg-gray-100 text-black font-extrabold text-sm py-3.5 px-8 rounded-md shadow-lg font-display uppercase tracking-wider transition-all cursor-pointer">
+                Submit
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SLEEK PRE-FOOTER & FOOTER -->
+  <section class="bg-[#040103] pt-14 pb-10 text-white border-t border-primary/20">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+        <div>© 2026 Vertex</div>
+        <div class="flex gap-4 text-xs text-gray-500">
+          <a href="index.html" class="hover:text-white transition-colors">Home</a>
+          <a href="get-quote.html" class="hover:text-white transition-colors">Get Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+  
+  
+  <!-- Floating WhatsApp Quick Contact Button -->
+  <a href="https://wa.me/919354500183" target="_blank" rel="noopener" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center" title="Chat with Vertex on WhatsApp">
+    <svg class="w-7 h-7 fill-white" viewBox="0 0 24 24">
+      <path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.124.554 4.198 1.607 6.024L.057 24l6.096-1.597A11.956 11.956 0 0012.031 24c6.646 0 12.031-5.385 12.031-12.031S18.677 0 12.031 0zm0 22.012c-1.802 0-3.568-.482-5.112-1.398l-.367-.217-3.797.994 1.012-3.7-.238-.379a9.98 9.98 0 01-1.528-5.273c0-5.529 4.502-10.03 10.03-10.03 5.529 0 10.03 4.501 10.03 10.03 0 5.528-4.501 10.03-10.03 10.03z"/>
+      <path d="M17.534 14.487c-.302-.151-1.785-.881-2.062-.981-.277-.101-.479-.151-.68.151-.202.302-.781.981-.957 1.182-.176.202-.353.227-.655.076-.302-.151-1.276-.47-2.43-1.499-.897-.8-1.503-1.789-1.679-2.091-.176-.302-.019-.465.132-.615.136-.135.302-.353.453-.529.151-.176.202-.302.302-.504.101-.202.05-.378-.025-.529-.076-.151-.68-1.637-.932-2.241-.245-.589-.494-.51-.68-.518l-.58-.008c-.202 0-.529.076-.806.378s-1.058 1.034-1.058 2.522 1.083 2.924 1.234 3.125c.151.202 2.131 3.255 5.164 4.562.721.311 1.285.497 1.724.636.724.23 1.383.197 1.904.12.581-.087 1.785-.731 2.037-1.437.252-.706.252-1.31.176-1.437-.076-.126-.277-.202-.579-.353z"/>
+    </svg>
+  </a>
+</body>
+</html>

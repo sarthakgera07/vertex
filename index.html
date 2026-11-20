@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vertex Digital Agency | Full-Service Digital Marketing Agency</title>
+  <meta name="description" content="Vertex is a trusted Digital Marketing Agency helping businesses grow through SEO, Local SEO, PPC, Website Design, Video Production, WhatsApp/Email Marketing, and 2D/3D Ads."/>
+  
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="stylesheet" href="style.css"/>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dim": "#070406",
+            "surface-low": "#12070b",
+            "surface-lowest": "#040103",
+            "surface-container": "#1c090f",
+            "surface-high": "#200a12",
+            "primary": "#e60023",
+            "primary-bright": "#ff1a3d",
+            "secondary": "#ff4d4d",
+            "tertiary": "#ff8000",
+            "on-surface": "#ffffff",
+            "on-surface-variant": "#d0c0c6",
+          },
+          fontFamily: {
+            display: ["Montserrat", "sans-serif"],
+            body: ["Inter", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#070406] text-white font-body selection:bg-primary/50 selection:text-white">
+
+  <!-- Floating Toast Notifications Container -->
+  <div id="toast-container"></div>
+
+  
+
+  <!-- Header Navigation -->
+  <header class="sticky top-0 w-full glass-nav z-50">
+    <div class="flex justify-between items-center w-full px-6 md:px-12 py-3.5 max-w-7xl mx-auto">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="flex flex-col group items-start">
+        <div class="font-display text-2xl md:text-3xl font-light tracking-[0.25em] text-white leading-none uppercase">
+          VERTEX<span class="text-primary font-bold">.</span>
+        </div>
+        <div class="text-[8.5px] md:text-[9.5px] uppercase tracking-[0.22em] text-primary font-bold mt-1 text-center w-full">
+          Innovating Digital Age
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu Links -->
+      <nav class="hidden lg:flex items-center gap-7">
+        <a href="#hero" class="nav-link text-primary-bright active">HOME</a>
+        <a href="#services" class="nav-link">SERVICES</a>
+        <a href="#work-with-us" class="nav-link">WORK WITH US</a>
+        <a href="#why-choose-us" class="nav-link">WHY US</a>
+        <a href="#contact" class="nav-link">CONTACT US</a>
+        <a href="#faqs" class="nav-link">FAQS</a>
+      </nav>
+
+      <!-- Right Header Actions -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="get-quote.html" class="btn-red-filled">
+          GET A QUOTE
+        </a>
+        <a href="tel:9354500183" class="btn-red-pill text-xs">
+          <span class="material-symbols-outlined text-sm">call</span> 9354500183
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" class="lg:hidden text-primary p-2 focus:outline-none" aria-label="Toggle Navigation Menu">
+        <span class="material-symbols-outlined text-3xl">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-surface-low border-b border-primary/20 px-6 py-6 space-y-4">
+      <a href="#hero" class="block text-primary-bright font-bold text-base">HOME</a>
+      <a href="#services" class="block text-white font-bold text-base">SERVICES</a>
+      <a href="#work-with-us" class="block text-white font-bold text-base">WORK WITH US</a>
+      <a href="#why-choose-us" class="block text-white font-bold text-base">WHY US</a>
+      <a href="#contact" class="block text-white font-bold text-base">CONTACT US</a>
+      <a href="#faqs" class="block text-white font-bold text-base">FAQS</a>
+      <div class="pt-4 flex flex-col gap-3">
+        <a href="get-quote.html" class="w-full btn-red-filled py-3 text-center">GET A QUOTE</a>
+        <a href="tel:9354500183" class="w-full btn-red-pill py-3 text-center justify-center">
+          <span class="material-symbols-outlined text-sm">call</span> 9354500183
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative min-h-[88vh] flex items-center justify-center overflow-hidden px-6 md:px-12 py-12 hero-bg-texture">
+    <!-- Interactive Red Particle Canvas Background -->
+    <canvas id="hero-canvas"></canvas>
+
+    <div class="hero-content max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Left Column -->
+      <div class="lg:col-span-7 space-y-6">
+        <h1 class="font-display font-black text-4xl sm:text-5xl md:text-6xl text-white tracking-tight leading-[1.12]">
+          Grow Your Business Online
+        </h1>
+
+        <div class="font-display font-bold text-lg sm:text-xl md:text-2xl text-primary-bright tracking-tight leading-snug">
+          SEO | Social Media | Video Production | Website Development
+        </div>
+
+        <p class="text-on-surface-variant text-base md:text-lg leading-relaxed font-normal max-w-2xl">
+          Built for fast-growing businesses, <strong class="text-white">Vertex</strong> is a dedicated Digital Marketing Agency helping brands scale through SEO, Google Ads, Meta Ads, Video Production, WhatsApp/Email Marketing, 2D/3D Ads, and custom Website Engineering.
+        </p>
+
+        <div class="pt-2">
+          <a href="book-a-free-consultation.html" target="_blank" class="btn-red-pill text-base px-8 py-4 inline-flex items-center gap-2">
+            <span class="material-symbols-outlined text-xl">call</span> Get Free Marketing Consultation
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Dynamic Interactive Growth Chart Animation -->
+      <div class="lg:col-span-5 flex justify-center items-center">
+        <div id="hero-graphic" class="relative w-full max-w-lg transition-transform duration-300">
+          <div class="absolute -inset-4 bg-primary/20 rounded-full blur-3xl glow-ring -z-10"></div>
+          
+          <div class="glass-card p-8 md:p-12 relative overflow-hidden border-primary/40 shadow-[0_0_50px_rgba(230,0,35,0.3)]">
+            <div class="flex justify-between items-center mb-8 border-b border-primary/20 pb-4">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-primary animate-ping"></span>
+                <span class="font-display text-xs font-bold uppercase tracking-wider text-primary-bright">Live Campaign Growth</span>
+              </div>
+              <span class="text-xs font-bold text-white bg-primary/30 border border-primary/50 px-3 py-1 rounded-full">+120% Growth</span>
+            </div>
+
+            <div class="relative h-64 w-full flex items-end justify-around px-4">
+              <div class="absolute inset-0 flex flex-col justify-between opacity-15 pointer-events-none">
+                <div class="border-b border-white w-full"></div>
+                <div class="border-b border-white w-full"></div>
+                <div class="border-b border-white w-full"></div>
+                <div class="border-b border-white w-full"></div>
+              </div>
+
+              <div class="w-16 bg-white/10 border border-white/20 rounded-t-lg h-24 relative overflow-hidden group">
+                <div class="absolute inset-x-0 bottom-0 bg-primary/60 h-full group-hover:bg-primary transition-colors"></div>
+              </div>
+
+              <div class="w-16 bg-white/10 border border-white/20 rounded-t-lg h-40 relative overflow-hidden group">
+                <div class="absolute inset-x-0 bottom-0 bg-primary/80 h-full group-hover:bg-primary transition-colors"></div>
+              </div>
+
+              <div class="w-16 bg-white border border-white rounded-t-lg h-56 relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.6)]">
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary to-primary-bright h-full"></div>
+              </div>
+
+              <svg class="absolute inset-0 w-full h-full pointer-events-none arrow-anim" viewBox="0 0 300 240" fill="none">
+                <path d="M 30 180 Q 90 150 140 110 T 250 40" stroke="#ff1a3d" stroke-width="6" stroke-linecap="round" fill="none"/>
+                <polygon points="250,25 265,45 240,48" fill="#ff1a3d"/>
+                <circle cx="255" cy="38" r="8" fill="#ff1a3d" class="animate-ping"/>
+                <circle cx="255" cy="38" r="5" fill="#ffffff"/>
+              </svg>
+            </div>
+
+            <div class="mt-6 text-center pt-4 border-t border-primary/20">
+              <span class="text-xs font-semibold text-on-surface-variant uppercase tracking-widest">Accelerated Revenue Trajectory</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+    <!-- Agency Launch Commitments Bar (Layman Friendly Edition) -->
+  <section id="commitments" class="py-6 bg-surface-low border-y border-primary/20 overflow-hidden">
+    <div class="logo-scroll-container">
+      <div class="logo-scroll-track gap-12 md:gap-16 items-center">
+        <div class="flex items-center gap-3 text-sm md:text-base font-display font-bold text-white"><span class="material-symbols-outlined text-primary-bright">bolt</span> Focused On Growing Your Real Sales</div>
+        <div class="flex items-center gap-3 text-sm md:text-base font-display font-bold text-white"><span class="material-symbols-outlined text-primary-bright">verified</span> Flexible Month-to-Month Contracts</div>
+        <div class="flex items-center gap-3 text-sm md:text-base font-display font-bold text-white"><span class="material-symbols-outlined text-primary-bright">support_agent</span> Personal Guidance From Our Founder</div>
+        <div class="flex items-center gap-3 text-sm md:text-base font-display font-bold text-white"><span class="material-symbols-outlined text-primary-bright">monitoring</span> 100% Clear & Honest Weekly Updates</div>
+        <div class="flex items-center gap-3 text-sm md:text-base font-display font-bold text-white"><span class="material-symbols-outlined text-primary-bright">search</span> 100% Free Business Review</div>
+
+        <!-- Duplicated items for smooth infinite scroll -->
+        <div class="flex items-center gap-3 text-sm md:text-base font-display font-bold text-white"><span class="material-symbols-outlined text-primary-bright">bolt</span> Focused On Growing Your Real Sales</div>
+        <div class="flex items-center gap-3 text-sm md:text-base font-display font-bold text-white"><span class="material-symbols-outlined text-primary-bright">verified</span> Flexible Month-to-Month Contracts</div>
+        <div class="flex items-center gap-3 text-sm md:text-base font-display font-bold text-white"><span class="material-symbols-outlined text-primary-bright">support_agent</span> Personal Guidance From Our Founder</div>
+        <div class="flex items-center gap-3 text-sm md:text-base font-display font-bold text-white"><span class="material-symbols-outlined text-primary-bright">monitoring</span> 100% Clear & Honest Weekly Updates</div>
+        <div class="flex items-center gap-3 text-sm md:text-base font-display font-bold text-white"><span class="material-symbols-outlined text-primary-bright">search</span> 100% Free Business Review</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2D FLAT CHARACTER VECTOR ILLUSTRATION SERVICES SECTION -->
+  <section id="services" class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary-bright text-xs font-bold uppercase tracking-widest">
+        <span>✨ High-Impact Capabilities</span>
+      </div>
+      <h2 class="font-display text-4xl md:text-6xl font-black text-white tracking-tight">
+        Our Digital Marketing <span class="gradient-text">Services</span>
+      </h2>
+      <p class="text-on-surface-variant text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
+        Comprehensive performance marketing, SEO, creative production, and AI automation solutions engineered to drive exponential revenue growth.
+      </p>
+    </div>
+
+    <!-- 6 CLEAN WHITE CARDS LINKING TO DEDICATED LANDING PAGES IN NEW TABS -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Card 1: Social Media Marketing -->
+      <div class="bg-white text-gray-900 rounded-3xl p-8 shadow-xl flex flex-col justify-between items-center transition-all duration-300 hover:-translate-y-2 border border-gray-100">
+        <div class="w-full">
+          <div class="w-full h-72 mb-6 flex items-center justify-center overflow-hidden rounded-2xl bg-white border border-gray-100">
+            <img src="assets/services/social_service.jpg" alt="Social Media Marketing" class="w-full h-full object-cover rounded-xl"/>
+          </div>
+          <h3 class="font-display text-2xl font-black text-gray-900 text-center mb-3">Social Media Marketing</h3>
+          <p class="text-gray-600 text-center text-sm leading-relaxed mb-6 font-normal">
+            Vertex manages your Facebook, Instagram, LinkedIn, and YouTube presence end-to-end. From content creation and scheduling to audience building and paid ad campaigns, we build brand authority that converts.
+          </p>
+        </div>
+        <a href="social-media-marketing.html" target="_blank" class="btn-red-filled w-full py-3.5 text-sm uppercase tracking-wider font-bold text-center block">
+          LEARN MORE
+        </a>
+      </div>
+
+      <!-- Card 2: Video Marketing & Production -->
+      <div class="bg-white text-gray-900 rounded-3xl p-8 shadow-xl flex flex-col justify-between items-center transition-all duration-300 hover:-translate-y-2 border border-gray-100">
+        <div class="w-full">
+          <div class="w-full h-72 mb-6 flex items-center justify-center overflow-hidden rounded-2xl bg-white border border-gray-100">
+            <img src="assets/services/video_studio2.jpg" alt="Video Marketing & Production" class="w-full h-full object-cover rounded-xl"/>
+          </div>
+          <h3 class="font-display text-2xl font-black text-gray-900 text-center mb-3">Video Marketing & Production</h3>
+          <p class="text-gray-600 text-center text-sm leading-relaxed mb-6 font-normal">
+            Capture attention with high-impact visual storytelling. Our in-house production team scripts, shoots, and edits brand films, product videos, social media reels, and corporate promo videos.
+          </p>
+        </div>
+        <a href="video-marketing-production.html" target="_blank" class="btn-red-filled w-full py-3.5 text-sm uppercase tracking-wider font-bold text-center block">
+          LEARN MORE
+        </a>
+      </div>
+
+      <!-- Card 3: Website Design & Development -->
+      <div class="bg-white text-gray-900 rounded-3xl p-8 shadow-xl flex flex-col justify-between items-center transition-all duration-300 hover:-translate-y-2 border border-gray-100">
+        <div class="w-full">
+          <div class="w-full h-72 mb-6 flex items-center justify-center overflow-hidden rounded-2xl bg-white border border-gray-100">
+            <img src="assets/services/website_service.jpg" alt="Website Design & Development" class="w-full h-full object-cover rounded-xl"/>
+          </div>
+          <h3 class="font-display text-2xl font-black text-gray-900 text-center mb-3">Website Design & Development</h3>
+          <p class="text-gray-600 text-center text-sm leading-relaxed mb-6 font-normal">
+            Fast, mobile-friendly, and SEO-ready custom websites built for high conversions. From corporate landing pages to full-scale eCommerce platforms, we build digital storefronts that sell.
+          </p>
+        </div>
+        <a href="website-design-development.html" target="_blank" class="btn-red-filled w-full py-3.5 text-sm uppercase tracking-wider font-bold text-center block">
+          LEARN MORE
+        </a>
+      </div>
+
+      <!-- Card 4: SEO (Search Engine Optimization) -->
+      <div class="bg-white text-gray-900 rounded-3xl p-8 shadow-xl flex flex-col justify-between items-center transition-all duration-300 hover:-translate-y-2 border border-gray-100">
+        <div class="w-full">
+          <div class="w-full h-72 mb-6 flex items-center justify-center overflow-hidden rounded-2xl bg-white border border-gray-100">
+            <img src="assets/services/seo_service.jpg" alt="SEO (Search Engine Optimization)" class="w-full h-full object-cover rounded-xl"/>
+          </div>
+          <h3 class="font-display text-2xl font-black text-gray-900 text-center mb-3">SEO (Search Engine Optimization)</h3>
+          <p class="text-gray-600 text-center text-sm leading-relaxed mb-6 font-normal">
+            Rank #1 on Google for high-intent keywords. Our SEO services include technical SEO audits, keyword research, on-page optimization, content strategy, and authoritative link building.
+          </p>
+        </div>
+        <a href="seo-services.html" target="_blank" class="btn-red-filled w-full py-3.5 text-sm uppercase tracking-wider font-bold text-center block">
+          LEARN MORE
+        </a>
+      </div>
+
+      <!-- Card 5: 2D / 3D Ads -->
+      <div class="bg-white text-gray-900 rounded-3xl p-8 shadow-xl flex flex-col justify-between items-center transition-all duration-300 hover:-translate-y-2 border border-gray-100">
+        <div class="w-full">
+          <div class="w-full h-72 mb-6 flex items-center justify-center overflow-hidden rounded-2xl bg-white border border-gray-100">
+            <img src="assets/services/motion_service.jpg" alt="2D / 3D Ads" class="w-full h-full object-cover rounded-xl"/>
+          </div>
+          <h3 class="font-display text-2xl font-black text-gray-900 text-center mb-3">2D / 3D Ads</h3>
+          <p class="text-gray-600 text-center text-sm leading-relaxed mb-6 font-normal">
+            Stop the scroll with eye-catching 2D motion graphics and immersive 3D animation ads. Perfect for social media, YouTube, product launches, and high-CTR paid marketing campaigns.
+          </p>
+        </div>
+        <a href="motion-3d-ads.html" target="_blank" class="btn-red-filled w-full py-3.5 text-sm uppercase tracking-wider font-bold text-center block">
+          LEARN MORE
+        </a>
+      </div>
+
+      <!-- Card 6: WhatsApp & Email Marketing -->
+      <div class="bg-white text-gray-900 rounded-3xl p-8 shadow-xl flex flex-col justify-between items-center transition-all duration-300 hover:-translate-y-2 border border-gray-100">
+        <div class="w-full">
+          <div class="w-full h-72 mb-6 flex items-center justify-center overflow-hidden rounded-2xl bg-white border border-gray-100">
+            <img src="assets/services/whatsapp_service.jpg" alt="WhatsApp & Email Marketing" class="w-full h-full object-cover rounded-xl"/>
+          </div>
+          <h3 class="font-display text-2xl font-black text-gray-900 text-center mb-3">WhatsApp & Email Marketing</h3>
+          <p class="text-gray-600 text-center text-sm leading-relaxed mb-6 font-normal">
+            Vertex helps businesses build direct, personal connections through automated WhatsApp broadcast messaging and targeted Email marketing sequences that drive high open rates and repeat customer revenue.
+          </p>
+        </div>
+        <a href="whatsapp-email-marketing.html" target="_blank" class="btn-red-filled w-full py-3.5 text-sm uppercase tracking-wider font-bold text-center block">
+          LEARN MORE
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WORK WITH US SECTION -->
+  <section id="work-with-us" class="py-20 px-6 md:px-12 bg-[#070406] border-t border-primary/20">
+    <div class="max-w-4xl mx-auto text-center space-y-6">
+      <div class="text-xs font-bold uppercase tracking-widest text-primary">
+        WORK WITH US
+      </div>
+
+      <h2 class="font-display font-black text-3xl sm:text-4xl md:text-5xl text-white tracking-tight leading-tight">
+        Serving Clients Across India
+      </h2>
+
+      <p class="text-on-surface-variant text-base md:text-lg leading-relaxed max-w-2xl mx-auto font-normal">
+        Based in Delhi NCR, Vertex helps businesses grow online with ROI-focused digital marketing strategies tailored to your industry and audience.
+      </p>
+
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="book-a-free-consultation.html" target="_blank" class="w-full sm:w-auto bg-[#e60023] hover:bg-[#ff1a3d] text-white font-extrabold px-8 py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-base">
+          <span class="material-symbols-outlined text-xl">call</span> Get Free Consultation
+        </a>
+        <a href="https://wa.me/919354500183" target="_blank" rel="noopener" class="w-full sm:w-auto bg-[#25D366] hover:bg-[#20ba5a] text-white font-extrabold px-8 py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-base">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.652zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+          </svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+
+      <div class="text-xs text-on-surface-variant pt-2 opacity-75">
+        No commitment required. 100% free consultation.
+      </div>
+    </div>
+  </section>
+
+      <!-- WHY CHOOSE US SECTION (LAYMAN FRIENDLY EDITION) -->
+  <section id="why-choose-us" class="py-20 px-6 md:px-12 bg-white text-gray-900">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="font-display font-black text-3xl md:text-5xl text-center text-gray-900 mb-16 uppercase tracking-tight">
+        WHY CHOOSE US
+      </h2>
+
+      <!-- 4 Clean Layman Friendly Card Columns -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <!-- Card 1: Focus On Real Sales -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 flex flex-col items-center text-center transition-transform hover:-translate-y-2">
+          <div class="w-16 h-16 mb-6 flex items-center justify-center text-[#e60023]">
+            <span class="material-symbols-outlined text-5xl">payments</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-gray-900 mb-4">Focus On Real Sales</h3>
+          <p class="text-gray-600 text-sm leading-relaxed font-normal">
+            We care about bringing real paying customers and phone calls to your business, not just random likes or empty clicks.
+          </p>
+        </div>
+
+        <!-- Card 2: Made Just For You -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 flex flex-col items-center text-center transition-transform hover:-translate-y-2">
+          <div class="w-16 h-16 mb-6 flex items-center justify-center text-[#e60023]">
+            <span class="material-symbols-outlined text-5xl">handshake</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-gray-900 mb-4">Made Just For You</h3>
+          <p class="text-gray-600 text-sm leading-relaxed font-normal">
+            No copy-paste formulas. We create a simple, customized marketing plan designed around your specific budget and goals.
+          </p>
+        </div>
+
+        <!-- Card 3: Clear & Honest Updates -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 flex flex-col items-center text-center transition-transform hover:-translate-y-2">
+          <div class="w-16 h-16 mb-6 flex items-center justify-center text-[#e60023]">
+            <span class="material-symbols-outlined text-5xl">visibility</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-gray-900 mb-4">Clear & Honest Updates</h3>
+          <p class="text-gray-600 text-sm leading-relaxed font-normal">
+            You will always know where your money goes. We share clear, simple reports every week with zero confusion or hidden fees.
+          </p>
+        </div>
+
+        <!-- Card 4: Fast & Friendly Support -->
+        <div class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 flex flex-col items-center text-center transition-transform hover:-translate-y-2">
+          <div class="w-16 h-16 mb-6 flex items-center justify-center text-[#e60023]">
+            <span class="material-symbols-outlined text-5xl">headset_mic</span>
+          </div>
+          <h3 class="font-display font-bold text-xl text-gray-900 mb-4">Fast & Friendly Support</h3>
+          <p class="text-gray-600 text-sm leading-relaxed font-normal">
+            Speak directly with the specialists working on your brand. We reply quickly and make growing your business easy.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & CONSULTATION SECTION -->
+  <section id="contact" class="py-24 px-6 md:px-12 bg-[#070406]">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Top Centered Headline & Sub-headline -->
+      <div class="text-center mb-16 space-y-3">
+        <h2 class="font-display font-black text-3xl sm:text-4xl md:text-5xl text-white tracking-tight">
+          Curious How <span class="gradient-text">Vertex</span> Can Help Your Business grow?
+        </h2>
+        <p class="text-gray-300 text-center text-sm md:text-base font-normal">
+          Fill out the form to book a Consultation call Now.
+        </p>
+      </div>
+
+      <!-- 2-Column Side-by-Side Grid: Premium Map & Glassmorphic Form Container -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch max-w-7xl mx-auto">
+        
+        <!-- Left Column: Google Map Embed -->
+        <div class="lg:col-span-5 h-full min-h-[480px]">
+          <div class="w-full h-full rounded-3xl overflow-hidden shadow-2xl border border-primary/30 min-h-[480px] relative">
+            <a href="https://www.google.com/maps/place/28%C2%B034'43.0%22N+77%C2%B015'28.4%22E/@28.5780518,77.2574324,19.47z/data=!4m4!3m3!8m2!3d28.57861!4d77.257877" target="_blank" rel="noopener" class="block w-full h-full relative group cursor-pointer" title="Open Office Location in Google Maps">
+              <iframe 
+                title="Vertex Google Maps Office Location"
+                src="https://maps.google.com/maps?q=28.57861,77.257877&hl=en&z=19&output=embed" 
+                class="w-full h-full border-0 min-h-[480px] pointer-events-none" 
+                allowfullscreen="" 
+                loading="lazy">
+              </iframe>
+              <div class="absolute bottom-4 right-4 bg-[#e60023] hover:bg-[#ff1a3d] text-white px-4 py-2 rounded-xl text-xs font-bold shadow-lg transition-transform group-hover:scale-105 flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">open_in_new</span> Open in Google Maps
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Premium Dark Form Container -->
+        <div class="lg:col-span-7">
+          <form id="homeForm" class="bg-surface-low p-8 md:p-10 rounded-3xl border border-primary/30 shadow-2xl space-y-5 flex flex-col justify-between h-full" onsubmit="handleHomeSubmit(event)">
+            
+            <div>
+              <h3 class="font-display font-black text-2xl md:text-3xl text-white tracking-tight">Book Your Free Strategy Call</h3>
+              <p class="text-sm text-on-surface-variant mt-1">Fill out your details below and our team will prepare a custom growth roadmap.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-on-surface-variant uppercase mb-2">Full Name *</label>
+                <input type="text" id="h-name" required placeholder="Enter your full name" class="w-full bg-surface-dim border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:border-primary focus:ring-0"/>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-on-surface-variant uppercase mb-2">Phone Number *</label>
+                <input type="tel" id="h-phone" required placeholder="Enter phone number" class="w-full bg-surface-dim border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:border-primary focus:ring-0"/>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-on-surface-variant uppercase mb-2">Company Email *</label>
+                <input type="email" id="h-email" required placeholder="Enter email address" class="w-full bg-surface-dim border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:border-primary focus:ring-0"/>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-on-surface-variant uppercase mb-2">Company Name *</label>
+                <input type="text" id="h-company" required placeholder="Enter company name" class="w-full bg-surface-dim border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:border-primary focus:ring-0"/>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-on-surface-variant uppercase mb-2">Primary Objective *</label>
+              <select id="h-service" class="w-full bg-surface-dim border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:border-primary focus:ring-0">
+                <option>Social Media Marketing</option>
+                <option>SEO (Search Engine Optimization)</option>
+                <option>Website Design & Development</option>
+                <option>Video Marketing & Production</option>
+                <option>2D / 3D Ads</option>
+                <option>WhatsApp & Email Marketing</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-on-surface-variant uppercase mb-2">Message / Requirements</label>
+              <textarea id="h-message" rows="3" placeholder="Tell us briefly about your business goals..." class="w-full bg-surface-dim border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white focus:border-primary focus:ring-0"></textarea>
+            </div>
+
+            <div class="pt-2">
+              <button type="submit" id="h-submit" class="w-full btn-red-filled py-4 text-base rounded-xl font-extrabold text-center block shadow-xl">
+                Get Free Marketing Consultation
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ ACCORDION SECTION -->
+  <section id="faqs" class="py-16 px-6 md:px-12 bg-white text-gray-900">
+    <div class="max-w-4xl mx-auto">
+      
+      <h2 class="font-display font-bold text-2xl md:text-3xl text-center text-gray-900 mb-8 tracking-tight">
+        FAQs – Digital Marketing Agency in Delhi
+      </h2>
+
+      <div class="bg-[#ededed] rounded-none border-t border-b border-gray-300">
+        
+        <div class="border-b border-gray-300/70">
+          <button class="faq-header w-full py-2.5 px-4 text-left flex items-center gap-2.5 font-display font-medium text-gray-800 text-xs md:text-sm hover:bg-gray-200/60 transition-colors">
+            <span class="faq-icon transition-transform duration-300 flex items-center justify-center text-gray-600 flex-shrink-0">
+              <span class="material-symbols-outlined text-base">keyboard_arrow_down</span>
+            </span>
+            <span>What services does Vertex offer?</span>
+          </button>
+          <div class="faq-content hidden px-9 pb-3 pt-1 text-gray-700 text-xs leading-relaxed border-t border-gray-300/40 font-normal bg-white">
+            Vertex offers end-to-end Social Media Marketing, SEO (Search Engine Optimization), Website Design & Development, Video Marketing & Production, 2D / 3D Ads, and WhatsApp/Email Marketing.
+          </div>
+        </div>
+
+        <div class="border-b border-gray-300/70">
+          <button class="faq-header w-full py-2.5 px-4 text-left flex items-center gap-2.5 font-display font-medium text-gray-800 text-xs md:text-sm hover:bg-gray-200/60 transition-colors">
+            <span class="faq-icon transition-transform duration-300 flex items-center justify-center text-gray-600 flex-shrink-0">
+              <span class="material-symbols-outlined text-base">keyboard_arrow_down</span>
+            </span>
+            <span>Why should I hire Vertex for my business?</span>
+          </button>
+          <div class="faq-content hidden px-9 pb-3 pt-1 text-gray-700 text-xs leading-relaxed border-t border-gray-300/40 font-normal bg-white">
+            We deliver ROI-driven performance marketing with month-to-month flexibility, 100% live spend transparency, and direct founder-led campaign execution. No long-term lock-in traps.
+          </div>
+        </div>
+
+        <div class="border-b border-gray-300/70">
+          <button class="faq-header w-full py-2.5 px-4 text-left flex items-center gap-2.5 font-display font-medium text-gray-800 text-xs md:text-sm hover:bg-gray-200/60 transition-colors">
+            <span class="faq-icon transition-transform duration-300 flex items-center justify-center text-gray-600 flex-shrink-0">
+              <span class="material-symbols-outlined text-base">keyboard_arrow_down</span>
+            </span>
+            <span>How long does it take to see results from SEO?</span>
+          </button>
+          <div class="faq-content hidden px-9 pb-3 pt-1 text-gray-700 text-xs leading-relaxed border-t border-gray-300/40 font-normal bg-white">
+            Technical fixes and local updates show initial movement within 30–60 days. High-competition Page 1 Google rankings typically take 3 to 6 months of continuous optimization.
+          </div>
+        </div>
+
+        <div class="border-b border-gray-300/70">
+          <button class="faq-header w-full py-2.5 px-4 text-left flex items-center gap-2.5 font-display font-medium text-gray-800 text-xs md:text-sm hover:bg-gray-200/60 transition-colors">
+            <span class="faq-icon transition-transform duration-300 flex items-center justify-center text-gray-600 flex-shrink-0">
+              <span class="material-symbols-outlined text-base">keyboard_arrow_down</span>
+            </span>
+            <span>What is your approach to communication and reporting? How often will we receive updates on our campaigns?</span>
+          </button>
+          <div class="faq-content hidden px-9 pb-3 pt-1 text-gray-700 text-xs leading-relaxed border-t border-gray-300/40 font-normal bg-white">
+            You receive 24/7 access to live performance analytics dashboards, weekly status updates via WhatsApp/Email, and monthly strategy review calls directly with your growth lead.
+          </div>
+        </div>
+
+        <div class="border-b border-gray-300/70">
+          <button class="faq-header w-full py-2.5 px-4 text-left flex items-center gap-2.5 font-display font-medium text-gray-800 text-xs md:text-sm hover:bg-gray-200/60 transition-colors">
+            <span class="faq-icon transition-transform duration-300 flex items-center justify-center text-gray-600 flex-shrink-0">
+              <span class="material-symbols-outlined text-base">keyboard_arrow_down</span>
+            </span>
+            <span>Do you have experience working with businesses in our industry or niche?</span>
+          </button>
+          <div class="faq-content hidden px-9 pb-3 pt-1 text-gray-700 text-xs leading-relaxed border-t border-gray-300/40 font-normal bg-white">
+            Yes! We manage campaigns across Real Estate, E-Commerce, Healthcare, EdTech, Finance, Legal, Local Services, Technology, and D2C brands across India.
+          </div>
+        </div>
+
+        <div class="border-b border-gray-300/70">
+          <button class="faq-header w-full py-2.5 px-4 text-left flex items-center gap-2.5 font-display font-medium text-gray-800 text-xs md:text-sm hover:bg-gray-200/60 transition-colors">
+            <span class="faq-icon transition-transform duration-300 flex items-center justify-center text-gray-600 flex-shrink-0">
+              <span class="material-symbols-outlined text-base">keyboard_arrow_down</span>
+            </span>
+            <span>Do you only work with companies in Delhi?</span>
+          </button>
+          <div class="faq-content hidden px-9 pb-3 pt-1 text-gray-700 text-xs leading-relaxed border-t border-gray-300/40 font-normal bg-white">
+            No. While our headquarters are in Delhi NCR, we partner with ambitious clients across Delhi NCR, Mumbai, Bangalore, and all major cities in India.
+          </div>
+        </div>
+
+        <div class="border-b border-gray-300/70">
+          <button class="faq-header w-full py-2.5 px-4 text-left flex items-center gap-2.5 font-display font-medium text-gray-800 text-xs md:text-sm hover:bg-gray-200/60 transition-colors">
+            <span class="faq-icon transition-transform duration-300 flex items-center justify-center text-gray-600 flex-shrink-0">
+              <span class="material-symbols-outlined text-base">keyboard_arrow_down</span>
+            </span>
+            <span>How much does digital marketing cost in Delhi?</span>
+          </button>
+          <div class="faq-content hidden px-9 pb-3 pt-1 text-gray-700 text-xs leading-relaxed border-t border-gray-300/40 font-normal bg-white">
+            Our retainer packages are customized to your business goals, target audience, and scale. We offer budget-friendly scaling packages for startups as well as comprehensive enterprise growth retainers.
+          </div>
+        </div>
+
+        <div class="border-b border-gray-300/70">
+          <button class="faq-header w-full py-2.5 px-4 text-left flex items-center gap-2.5 font-display font-medium text-gray-800 text-xs md:text-sm hover:bg-gray-200/60 transition-colors">
+            <span class="faq-icon transition-transform duration-300 flex items-center justify-center text-gray-600 flex-shrink-0">
+              <span class="material-symbols-outlined text-base">keyboard_arrow_down</span>
+            </span>
+            <span>Do you also create websites?</span>
+          </button>
+          <div class="faq-content hidden px-9 pb-3 pt-1 text-gray-700 text-xs leading-relaxed border-t border-gray-300/40 font-normal bg-white">
+            Yes! We design and develop fast, mobile-responsive, SEO-optimized corporate websites, high-converting landing pages, and full-featured Shopify/WooCommerce eCommerce platforms.
+          </div>
+        </div>
+
+        <div>
+          <button class="faq-header w-full py-2.5 px-4 text-left flex items-center gap-2.5 font-display font-medium text-gray-800 text-xs md:text-sm hover:bg-gray-200/60 transition-colors">
+            <span class="faq-icon transition-transform duration-300 flex items-center justify-center text-gray-600 flex-shrink-0">
+              <span class="material-symbols-outlined text-base">keyboard_arrow_down</span>
+            </span>
+            <span>Which is better for my business: SEO or PPC?</span>
+          </button>
+          <div class="faq-content hidden px-9 pb-3 pt-1 text-gray-700 text-xs leading-relaxed border-t border-gray-300/40 font-normal bg-white">
+            PPC Ads (Google & Meta) generate instant leads and revenue from day 1, while SEO builds long-term organic authority and compound search traffic. A hybrid strategy yields the highest total ROI.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SLEEK, COMPACT PRE-FOOTER CTA CARD & COMPREHENSIVE MEGA FOOTER WITH ABOUT & DELHI OFFICE CARDS -->
+  <section class="bg-[#040103] pt-14 pb-10 text-white border-t border-primary/20">
+    
+    <!-- 1. COMPACT RED PRE-FOOTER CTA CARD -->
+    <div class="max-w-5xl mx-auto px-6 md:px-12 mb-14">
+      <div class="bg-[#e60023] rounded-2xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden flex flex-col items-start justify-center space-y-4">
+        
+        <h2 class="font-display font-black text-2xl sm:text-3xl md:text-4xl text-white tracking-tight leading-tight">
+          Grow Your Business With Delhi's Top Digital Marketing Agency.
+        </h2>
+
+        <p class="text-white/90 text-sm md:text-base font-normal max-w-2xl leading-relaxed">
+          Expert SEO, Google Ads, social media marketing, and website solutions designed to generate measurable business growth.
+        </p>
+
+        <!-- Compact CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center gap-3 pt-1 w-full sm:w-auto">
+          <a href="get-quote.html" class="w-full sm:w-auto bg-black hover:bg-gray-900 text-white font-extrabold px-6 py-3 rounded-full text-xs shadow-lg transition-all text-center">
+            Book a Consultation
+          </a>
+          <a href="get-quote.html" class="w-full sm:w-auto bg-transparent border-2 border-white hover:bg-white hover:text-[#e60023] text-white font-extrabold px-6 py-3 rounded-full text-xs transition-all text-center">
+            Send My Free Proposal
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 2. COMPACT MEGA FOOTER LINKS -->
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      
+      <!-- Brand Logo Header -->
+      <div class="flex items-center gap-2 mb-8 border-b border-white/10 pb-4">
+        <a href="index.html" class="flex flex-col group items-start">
+        <div class="font-display text-2xl md:text-3xl font-light tracking-[0.25em] text-white leading-none uppercase">
+          VERTEX<span class="text-primary font-bold">.</span>
+        </div>
+        <div class="text-[8.5px] md:text-[9.5px] uppercase tracking-[0.22em] text-primary font-bold mt-1 text-center w-full">
+          Innovating Digital Age
+        </div>
+      </a>
+      </div>
+
+            <!-- 6 COLUMNS OF UPDATED ACTIVE SERVICE LINKS -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 mb-16 text-[11px]">
+        
+        <!-- Column 1: SOCIAL MEDIA -->
+        <div class="space-y-2">
+          <h4 class="font-display font-black text-xs uppercase tracking-wider text-[#e60023] border-b border-primary/30 pb-1 mb-2">
+            <a href="social-media-marketing.html" class="hover:text-white transition-colors">SOCIAL MEDIA</a>
+          </h4>
+          <ul class="space-y-1.5 text-gray-400 font-normal">
+            <li><a href="social-media-marketing.html" class="hover:text-white transition-colors">Social Media Management</a></li>
+            <li><a href="social-media-marketing.html" class="hover:text-white transition-colors">Instagram & FB Marketing</a></li>
+            <li><a href="social-media-marketing.html" class="hover:text-white transition-colors">YouTube Channel Growth</a></li>
+            <li><a href="social-media-marketing.html" class="hover:text-white transition-colors">LinkedIn Outreach</a></li>
+            <li><a href="social-media-marketing.html" class="hover:text-white transition-colors">Content Strategy</a></li>
+            <li><a href="social-media-marketing.html" class="hover:text-white transition-colors">Audience Building</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: SEO SERVICES -->
+        <div class="space-y-2">
+          <h4 class="font-display font-black text-xs uppercase tracking-wider text-[#e60023] border-b border-primary/30 pb-1 mb-2">
+            <a href="seo-services.html" class="hover:text-white transition-colors">SEO SERVICES</a>
+          </h4>
+          <ul class="space-y-1.5 text-gray-400 font-normal">
+            <li><a href="seo-services.html" class="hover:text-white transition-colors">Technical SEO Audits</a></li>
+            <li><a href="seo-services.html" class="hover:text-white transition-colors">On-Page Optimization</a></li>
+            <li><a href="seo-services.html" class="hover:text-white transition-colors">Keyword Research</a></li>
+            <li><a href="seo-services.html" class="hover:text-white transition-colors">Link Building Strategy</a></li>
+            <li><a href="seo-services.html" class="hover:text-white transition-colors">Content Marketing SEO</a></li>
+            <li><a href="seo-services.html" class="hover:text-white transition-colors">Search Ranking Boost</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: WEB DESIGN -->
+        <div class="space-y-2">
+          <h4 class="font-display font-black text-xs uppercase tracking-wider text-[#e60023] border-b border-primary/30 pb-1 mb-2">
+            <a href="website-design-development.html" class="hover:text-white transition-colors">WEB DESIGN</a>
+          </h4>
+          <ul class="space-y-1.5 text-gray-400 font-normal">
+            <li><a href="website-design-development.html" class="hover:text-white transition-colors">Custom Website Design</a></li>
+            <li><a href="website-design-development.html" class="hover:text-white transition-colors">Website Development</a></li>
+            <li><a href="website-design-development.html" class="hover:text-white transition-colors">Mobile Responsive Layouts</a></li>
+            <li><a href="website-design-development.html" class="hover:text-white transition-colors">Landing Page Design</a></li>
+            <li><a href="website-design-development.html" class="hover:text-white transition-colors">Speed Optimization</a></li>
+            <li><a href="website-design-development.html" class="hover:text-white transition-colors">UI / UX Interface Design</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: VIDEO MARKETING -->
+        <div class="space-y-2">
+          <h4 class="font-display font-black text-xs uppercase tracking-wider text-[#e60023] border-b border-primary/30 pb-1 mb-2">
+            <a href="video-marketing-production.html" class="hover:text-white transition-colors">VIDEO MARKETING</a>
+          </h4>
+          <ul class="space-y-1.5 text-gray-400 font-normal">
+            <li><a href="video-marketing-production.html" class="hover:text-white transition-colors">Video Editing & Production</a></li>
+            <li><a href="video-marketing-production.html" class="hover:text-white transition-colors">Social Media Reels Creation</a></li>
+            <li><a href="video-marketing-production.html" class="hover:text-white transition-colors">Brand Storytelling Films</a></li>
+            <li><a href="video-marketing-production.html" class="hover:text-white transition-colors">Product Video Shooting</a></li>
+            <li><a href="video-marketing-production.html" class="hover:text-white transition-colors">Promo & Corporate Videos</a></li>
+            <li><a href="video-marketing-production.html" class="hover:text-white transition-colors">High-Impact Visual Content</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 5: 2D / 3D ADS -->
+        <div class="space-y-2">
+          <h4 class="font-display font-black text-xs uppercase tracking-wider text-[#e60023] border-b border-primary/30 pb-1 mb-2">
+            <a href="motion-3d-ads.html" class="hover:text-white transition-colors">2D / 3D ADS</a>
+          </h4>
+          <ul class="space-y-1.5 text-gray-400 font-normal">
+            <li><a href="motion-3d-ads.html" class="hover:text-white transition-colors">2D Motion Graphics Ads</a></li>
+            <li><a href="motion-3d-ads.html" class="hover:text-white transition-colors">3D Animation Ads</a></li>
+            <li><a href="motion-3d-ads.html" class="hover:text-white transition-colors">Social Video Ad Creatives</a></li>
+            <li><a href="motion-3d-ads.html" class="hover:text-white transition-colors">High-CTR Paid Visuals</a></li>
+            <li><a href="motion-3d-ads.html" class="hover:text-white transition-colors">YouTube Motion Ads</a></li>
+            <li><a href="motion-3d-ads.html" class="hover:text-white transition-colors">Product Launch Animations</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 6: WHATSAPP & EMAIL -->
+        <div class="space-y-2">
+          <h4 class="font-display font-black text-xs uppercase tracking-wider text-[#e60023] border-b border-primary/30 pb-1 mb-2">
+            <a href="whatsapp-email-marketing.html" class="hover:text-white transition-colors">WHATSAPP & EMAIL</a>
+          </h4>
+          <ul class="space-y-1.5 text-gray-400 font-normal">
+            <li><a href="whatsapp-email-marketing.html" class="hover:text-white transition-colors">WhatsApp Broadcasts</a></li>
+            <li><a href="whatsapp-email-marketing.html" class="hover:text-white transition-colors">Targeted Email Sequences</a></li>
+            <li><a href="whatsapp-email-marketing.html" class="hover:text-white transition-colors">Customer Retargeting</a></li>
+            <li><a href="whatsapp-email-marketing.html" class="hover:text-white transition-colors">Lead Nurturing Campaigns</a></li>
+            <li><a href="whatsapp-email-marketing.html" class="hover:text-white transition-colors">Automated Messaging</a></li>
+            <li><a href="whatsapp-email-marketing.html" class="hover:text-white transition-colors">High Open-Rate Campaigns</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- 3. ABOUT & DELHI OFFICE SUB-FOOTER CARDS -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12 items-start">
+        
+        <!-- Left: About Card -->
+        <div class="lg:col-span-7 bg-surface-low border border-white/10 p-6 md:p-8 rounded-2xl">
+          <h4 class="font-display font-bold text-base text-[#e60023] mb-3">About</h4>
+          <p class="text-gray-300 text-xs md:text-sm leading-relaxed font-normal">Vertex is Delhi's fast-growing digital marketing agency, delivering performance-driven growth through expert SEO, PPC, social media marketing, content production, and custom website development. As a modern digital-first agency, our dedicated team serves ambitious brands across India from our office in Ashram, New Delhi, combining cutting-edge strategy with data-backed execution to help businesses rank higher, generate qualified leads, and scale revenue.</p>
+          
+          <!-- Social Icons Row -->
+          <div class="flex items-center gap-3 pt-6">
+            <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#e60023] border border-white/20 flex items-center justify-center text-white text-xs font-bold transition-all">F</a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#e60023] border border-white/20 flex items-center justify-center text-white text-xs font-bold transition-all">I</a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#e60023] border border-white/20 flex items-center justify-center text-white text-xs font-bold transition-all">In</a>
+            <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#e60023] border border-white/20 flex items-center justify-center text-white text-xs font-bold transition-all">X</a>
+          </div>
+        </div>
+
+        <!-- Right: Delhi Office & Contact Cards Stack -->
+        <div class="lg:col-span-5 space-y-4">
+          
+          <!-- Delhi Office Card -->
+          <div class="bg-surface-low border border-white/10 p-5 rounded-2xl space-y-3">
+            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-[#e60023]">DELHI OFFICE</h4>
+            <p class="text-gray-300 text-xs leading-relaxed font-normal">
+              166-D, Jeewan Nagar, Ashram, New Delhi - 110014
+            </p>
+            <div class="w-full h-32 rounded-xl overflow-hidden border border-white/10">
+              <iframe 
+                title="Vertex Delhi Office Map"
+                src="https://maps.google.com/maps?q=28.57861,77.257877&hl=en&z=19&output=embed" 
+                class="w-full h-full border-0" 
+                allowfullscreen="" 
+                loading="lazy">
+              </iframe>
+            </div>
+          </div>
+
+          <!-- Contact Us Numbers Card -->
+          <div class="bg-surface-low border border-white/10 p-5 rounded-2xl space-y-1">
+            <h4 class="font-display font-bold text-xs uppercase tracking-wider text-[#e60023]">CONTACT US</h4>
+            <div class="text-gray-300 text-xs font-bold space-y-0.5 pt-1">
+              <div>+91 93545 00183</div>
+              <div>+91 99904 92107</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- 4. BOTTOM PILL POLICY LINKS ROW -->
+      <div class="pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+        <div>© 2026 Vertex</div>
+
+        <!-- Pill Links -->
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <a href="#" class="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-xs text-gray-300 transition-colors">About Us</a>
+          <a href="#" class="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-xs text-gray-300 transition-colors">Founder</a>
+          <a href="#" class="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-xs text-gray-300 transition-colors">Blog</a>
+          <a href="#" class="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-xs text-gray-300 transition-colors">Partnerships</a>
+          <a href="#" class="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-xs text-gray-300 transition-colors">Team</a>
+          <a href="#" class="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-xs text-gray-300 transition-colors">Career</a>
+          <a href="#" class="px-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-xs text-gray-300 transition-colors">Refund Policy</a>
+        </div>
+
+        <div class="flex gap-4 text-xs text-gray-500">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition-colors">Acceptable Use</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Modal Overlay Container -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal-content relative p-6">
+      <button id="modal-close-btn" class="absolute top-4 right-4 text-on-surface-variant hover:text-white p-2 z-20" aria-label="Close modal">
+        <span class="material-symbols-outlined text-2xl">close</span>
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Application Scripts -->
+  <script src="hero-animation.js"></script>
+  <script src="app.js"></script>
+  
+  
+  <!-- Floating WhatsApp Quick Contact Button -->
+  <a href="https://wa.me/919354500183" target="_blank" rel="noopener" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] hover:bg-[#20ba5a] text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center" title="Chat with Vertex on WhatsApp">
+    <svg class="w-7 h-7 fill-white" viewBox="0 0 24 24">
+      <path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.124.554 4.198 1.607 6.024L.057 24l6.096-1.597A11.956 11.956 0 0012.031 24c6.646 0 12.031-5.385 12.031-12.031S18.677 0 12.031 0zm0 22.012c-1.802 0-3.568-.482-5.112-1.398l-.367-.217-3.797.994 1.012-3.7-.238-.379a9.98 9.98 0 01-1.528-5.273c0-5.529 4.502-10.03 10.03-10.03 5.529 0 10.03 4.501 10.03 10.03 0 5.528-4.501 10.03-10.03 10.03z"/>
+      <path d="M17.534 14.487c-.302-.151-1.785-.881-2.062-.981-.277-.101-.479-.151-.68.151-.202.302-.781.981-.957 1.182-.176.202-.353.227-.655.076-.302-.151-1.276-.47-2.43-1.499-.897-.8-1.503-1.789-1.679-2.091-.176-.302-.019-.465.132-.615.136-.135.302-.353.453-.529.151-.176.202-.302.302-.504.101-.202.05-.378-.025-.529-.076-.151-.68-1.637-.932-2.241-.245-.589-.494-.51-.68-.518l-.58-.008c-.202 0-.529.076-.806.378s-1.058 1.034-1.058 2.522 1.083 2.924 1.234 3.125c.151.202 2.131 3.255 5.164 4.562.721.311 1.285.497 1.724.636.724.23 1.383.197 1.904.12.581-.087 1.785-.731 2.037-1.437.252-.706.252-1.31.176-1.437-.076-.126-.277-.202-.579-.353z"/>
+    </svg>
+  </a>
+  <script src="supabase.js"></script>
+  <script>
+    async function handleHomeSubmit(e) {
+      e.preventDefault();
+      var btn = document.getElementById('h-submit');
+      btn.disabled = true; btn.textContent = 'Sending...';
+      try {
+        await submitInquiry({
+          name: document.getElementById('h-name').value,
+          phone: document.getElementById('h-phone').value,
+          email: document.getElementById('h-email').value,
+          company: document.getElementById('h-company').value,
+          service: document.getElementById('h-service').value,
+          message: document.getElementById('h-message').value
+        }, 'homepage');
+        btn.textContent = 'Submitted ✓';
+        e.target.reset();
+        alert('Thank you! We have received your enquiry and will contact you shortly.');
+      } catch(err) {
+        btn.disabled = false; btn.textContent = 'Get Free Marketing Consultation';
+        alert('Something went wrong. Please call us at +91 93545 00183');
+      }
+    }
+  </script>
+</body>
+</html>

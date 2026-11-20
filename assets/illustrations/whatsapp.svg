@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" width="100%" height="100%">
+  <rect width="500" height="400" fill="#ffffff"/>
+  
+  <!-- Floating Red Email Envelope Top Left -->
+  <g transform="translate(45, 30)">
+    <rect x="0" y="0" width="70" height="50" rx="8" fill="#e60023"/>
+    <path d="M 0 0 L 35 30 L 70 0" stroke="#ffffff" stroke-width="3" fill="none"/>
+  </g>
+
+  <!-- Green WhatsApp Speech Bubble Top Right -->
+  <g transform="translate(370, 30)">
+    <circle cx="25" cy="25" r="25" fill="#25D366"/>
+    <path d="M 15 25 A 8 8 0 0 0 32 32" stroke="#ffffff" stroke-width="4" fill="none"/>
+  </g>
+
+  <!-- Giant Phone Center with Open Email Envelope Inside -->
+  <g transform="translate(140, 45)">
+    <rect x="0" y="0" width="210" height="310" rx="20" fill="#ffffff" stroke="#1a1a1a" stroke-width="5"/>
+    <rect x="8" y="8" width="194" height="294" rx="14" fill="#ffffff"/>
+    
+    <!-- Open Red Email Envelope Inside Phone -->
+    <g transform="translate(30, 40)">
+      <rect x="0" y="40" width="134" height="90" rx="8" fill="#e60023"/>
+      <path d="M 0 40 L 67 90 L 134 40" stroke="#ffffff" stroke-width="4" fill="none"/>
+      <!-- Letter sliding out -->
+      <rect x="15" y="-10" width="104" height="60" rx="4" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+      <rect x="25" y="5" width="84" height="6" rx="3" fill="#e60023"/>
+      <rect x="25" y="20" width="60" height="6" rx="3" fill="#1a1a1a"/>
+    </g>
+
+    <!-- Secondary Phone Behind / WhatsApp Chat List -->
+    <g transform="translate(130, 120)">
+      <rect x="0" y="0" width="70" height="150" rx="10" fill="#ffffff" stroke="#25D366" stroke-width="3"/>
+      <rect x="0" y="0" width="70" height="25" rx="8" fill="#25D366"/>
+    </g>
+  </g>
+
+  <!-- Envelope with @ Symbol Bottom Center -->
+  <g transform="translate(200, 270)">
+    <rect x="0" y="0" width="80" height="55" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="3"/>
+    <text x="40" y="35" font-family="'Montserrat', sans-serif" font-weight="900" font-size="22" fill="#e60023" text-anchor="middle">@</text>
+  </g>
+
+  <!-- Kneeling Man & Standing Woman -->
+  <g transform="translate(45, 140)">
+    <path d="M 50 80 L 70 80 L 85 150 L 55 150 Z" fill="#1a1a1a"/>
+    <path d="M 55 150 L 25 175 L 60 175 Z" fill="#e60023"/>
+    <path d="M 70 150 L 95 175 L 125 175 Z" fill="#e60023"/>
+    <circle cx="60" cy="55" r="15" fill="#1a1a1a"/>
+  </g>
+
+  <g transform="translate(340, 110)">
+    <circle cx="40" cy="35" r="16" fill="#1a1a1a"/>
+    <path d="M 25 55 L 55 55 L 60 110 L 20 110 Z" fill="#e60023"/>
+    <path d="M 20 110 L 35 220 L 50 220 Z" fill="#1a1a1a"/>
+    <path d="M 40 110 L 55 220 L 70 220 Z" fill="#1a1a1a"/>
+    <path d="M 25 60 L -5 45 L -5 75 Z" fill="#e60023"/>
+  </g>
+</svg>

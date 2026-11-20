@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" width="100%" height="100%">
+  <rect width="500" height="400" fill="#ffffff"/>
+  
+  <g transform="translate(40, 30)">
+    <circle cx="35" cy="35" r="30" fill="none" stroke="#e60023" stroke-width="4"/>
+    <circle cx="35" cy="35" r="20" fill="none" stroke="#e60023" stroke-width="4"/>
+    <circle cx="35" cy="35" r="10" fill="#e60023"/>
+    <path d="M 10 10 L 35 35" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(370, 30)">
+    <rect x="0" y="0" width="75" height="50" rx="8" fill="#ffffff" stroke="#e60023" stroke-width="3"/>
+    <path d="M 10 40 L 30 25 L 50 30 L 65 15" stroke="#e60023" stroke-width="4" fill="none"/>
+    <polygon points="65,10 70,22 58,20" fill="#e60023"/>
+  </g>
+
+  <!-- Giant Phone with AD & Analytics -->
+  <g transform="translate(130, 45)">
+    <rect x="0" y="0" width="220" height="310" rx="20" fill="#ffffff" stroke="#1a1a1a" stroke-width="5"/>
+    <rect x="8" y="8" width="204" height="294" rx="14" fill="#ffffff"/>
+    
+    <rect x="25" y="45" width="40" height="25" rx="4" fill="#e60023"/>
+    <text x="45" y="62" font-family="'Montserrat', sans-serif" font-weight="900" font-size="12" fill="#ffffff" text-anchor="middle">AD</text>
+    
+    <rect x="25" y="90" width="170" height="80" rx="8" fill="#fff0f2" stroke="#e60023" stroke-width="2"/>
+    <rect x="40" y="120" width="20" height="40" fill="#1a1a1a"/>
+    <rect x="70" y="105" width="20" height="55" fill="#e60023"/>
+    <rect x="100" y="130" width="20" height="30" fill="#ff4d4d"/>
+    <circle cx="155" cy="130" r="22" fill="#e60023"/>
+  </g>
+
+  <!-- Dollar Coins -->
+  <circle cx="50" cy="180" r="16" fill="#ffffff" stroke="#1a1a1a" stroke-width="3"/>
+  <text x="50" y="186" font-family="'Montserrat', sans-serif" font-weight="900" font-size="16" fill="#e60023" text-anchor="middle">$</text>
+
+  <g transform="translate(45, 140)">
+    <path d="M 50 80 L 70 80 L 85 150 L 55 150 Z" fill="#1a1a1a"/>
+    <path d="M 55 150 L 25 175 L 60 175 Z" fill="#e60023"/>
+    <path d="M 70 150 L 95 175 L 125 175 Z" fill="#e60023"/>
+    <circle cx="60" cy="55" r="15" fill="#1a1a1a"/>
+    <line x1="70" y1="80" x2="135" y2="60" stroke="#1a1a1a" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(340, 110)">
+    <circle cx="40" cy="35" r="16" fill="#1a1a1a"/>
+    <path d="M 25 55 L 55 55 L 60 110 L 20 110 Z" fill="#e60023"/>
+    <path d="M 20 110 L 35 220 L 50 220 Z" fill="#1a1a1a"/>
+    <path d="M 40 110 L 55 220 L 70 220 Z" fill="#1a1a1a"/>
+    <path d="M 25 60 L -5 45 L -5 75 Z" fill="#e60023"/>
+  </g>
+</svg>

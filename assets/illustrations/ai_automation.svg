@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" width="100%" height="100%">
+  <rect width="500" height="400" fill="#ffffff"/>
+  
+  <g transform="translate(195, 10)">
+    <rect x="0" y="0" width="110" height="35" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+    <text x="55" y="16" font-family="'Montserrat', sans-serif" font-weight="900" font-size="11" fill="#e60023" text-anchor="middle">AI AUTOMATION</text>
+    <text x="55" y="27" font-family="'Montserrat', sans-serif" font-weight="800" font-size="8" fill="#1a1a1a" text-anchor="middle">SERVICES</text>
+  </g>
+
+  <g transform="translate(40, 30)">
+    <circle cx="35" cy="35" r="30" fill="none" stroke="#e60023" stroke-width="4"/>
+    <circle cx="35" cy="35" r="20" fill="none" stroke="#e60023" stroke-width="4"/>
+    <circle cx="35" cy="35" r="10" fill="#e60023"/>
+    <path d="M 10 10 L 35 35" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Giant Red Screen with Robot & Workflow Boxes -->
+  <g transform="translate(120, 55)">
+    <rect x="0" y="0" width="260" height="200" rx="14" fill="#ffffff" stroke="#e60023" stroke-width="5"/>
+    <rect x="0" y="0" width="260" height="35" rx="10" fill="#e60023"/>
+    
+    <!-- AI Robot Center Mascot -->
+    <g transform="translate(130, 95)">
+      <rect x="-20" y="-18" width="40" height="30" rx="6" fill="#ffffff" stroke="#e60023" stroke-width="3"/>
+      <circle cx="-8" cy="-5" r="4" fill="#e60023"/>
+      <circle cx="8" cy="-5" r="4" fill="#e60023"/>
+      <path d="M -8 5 Q 0 10 8 5" fill="none" stroke="#e60023" stroke-width="2"/>
+      <rect x="-12" y="15" width="24" height="20" rx="4" fill="#e60023"/>
+      <text x="0" y="29" font-family="'Montserrat', sans-serif" font-weight="900" font-size="9" fill="#ffffff" text-anchor="middle">AI</text>
+    </g>
+
+    <!-- Workflow Boxes around Robot -->
+    <rect x="15" y="45" width="70" height="30" rx="4" fill="#fff0f2" stroke="#e60023" stroke-width="2"/>
+    <text x="50" y="62" font-family="'Montserrat', sans-serif" font-weight="800" font-size="7" fill="#e60023" text-anchor="middle">WORKFLOW AUTO</text>
+
+    <rect x="175" y="45" width="70" height="30" rx="4" fill="#fff0f2" stroke="#e60023" stroke-width="2"/>
+    <text x="210" y="62" font-family="'Montserrat', sans-serif" font-weight="800" font-size="7" fill="#e60023" text-anchor="middle">DATA SYNC</text>
+
+    <rect x="15" y="125" width="70" height="30" rx="4" fill="#fff0f2" stroke="#e60023" stroke-width="2"/>
+    <text x="50" y="142" font-family="'Montserrat', sans-serif" font-weight="800" font-size="7" fill="#e60023" text-anchor="middle">LEAD CAPTURE</text>
+
+    <rect x="175" y="125" width="70" height="30" rx="4" fill="#fff0f2" stroke="#e60023" stroke-width="2"/>
+    <text x="210" y="142" font-family="'Montserrat', sans-serif" font-weight="800" font-size="7" fill="#e60023" text-anchor="middle">SMART NOTIF</text>
+  </g>
+
+  <!-- Kneeling Man & Standing Woman -->
+  <g transform="translate(45, 140)">
+    <path d="M 50 80 L 70 80 L 85 150 L 55 150 Z" fill="#1a1a1a"/>
+    <path d="M 55 150 L 25 175 L 60 175 Z" fill="#e60023"/>
+    <path d="M 70 150 L 95 175 L 125 175 Z" fill="#e60023"/>
+    <circle cx="60" cy="55" r="15" fill="#1a1a1a"/>
+  </g>
+
+  <g transform="translate(340, 110)">
+    <circle cx="40" cy="35" r="16" fill="#1a1a1a"/>
+    <path d="M 25 55 L 55 55 L 60 110 L 20 110 Z" fill="#e60023"/>
+    <path d="M 20 110 L 35 220 L 50 220 Z" fill="#1a1a1a"/>
+    <path d="M 40 110 L 55 220 L 70 220 Z" fill="#1a1a1a"/>
+  </g>
+</svg>
