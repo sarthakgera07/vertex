@@ -1,0 +1,11 @@
+# Force HTTPS and non-www canonical domain (vertexadagency.com)
+RewriteEngine On
+
+# Redirect www to non-www and HTTP to HTTPS
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.vertexadagency\.com$ [NC]
+RewriteRule ^(.*)$ https://vertexadagency.com/$1 [R=301,L]
+
+# Redirect /index.html to / to prevent homepage duplicate
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://vertexadagency.com/ [R=301,L]

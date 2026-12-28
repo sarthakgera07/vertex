@@ -1,0 +1,20 @@
+name: Keep Supabase Active
+
+on:
+  schedule:
+    # Runs every 3 days at 09:00 UTC to prevent Supabase free-tier 7-day auto-pause
+    - cron: "0 9 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase keep_alive RPC
+        run: |
+          ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJidmlsZW5samVibW1heWh1ZXd0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ1NjA0MzAsImV4cCI6MjExMDEzNjQzMH0.iv8fuGNVbC3Kz-ziNpJ-6KdHfn37PhzGHcdUKD_jB2o"
+          curl --fail-with-body -sS \
+            "https://rbvilenljebmmayhuewt.supabase.co/rest/v1/rpc/keep_alive" \
+            -H "apikey: $ANON_KEY" \
+            -H "Authorization: Bearer $ANON_KEY"
+          echo ""
