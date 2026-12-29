@@ -7,11 +7,13 @@ class HeroParticleCanvas {
     this.canvas = document.getElementById(canvasId);
     if (!this.canvas) return;
     this.ctx = this.canvas.getContext('2d');
-    
+
     this.particles = [];
     this.ripples = [];
-    this.particleCount = Math.min(Math.floor(window.innerWidth / 20), 75);
-    
+    this.particleCount = Math.min(Math.floor(window.innerWidth / 24), 60);
+    this.isVisible = true;
+    this.rafId = null;
+
     this.mouse = {
       x: -1000,
       y: -1000,
@@ -20,10 +22,10 @@ class HeroParticleCanvas {
     };
 
     this.colors = [
-      'rgba(230, 0, 35, ',    // Crimson Red
-      'rgba(255, 26, 61, ',   // Bright Red
-      'rgba(255, 77, 77, ',   // Ruby Light Red
-      'rgba(255, 128, 0, '    // Orange Red Accent
+      'rgba(230, 0, 35, ',
+      'rgba(255, 26, 61, ',
+      'rgba(255, 77, 77, ',
+      'rgba(255, 128, 0, '
     ];
 
     this.init();
@@ -33,7 +35,8 @@ class HeroParticleCanvas {
     this.resize();
     this.createParticles();
     this.bindEvents();
-    this.animate();
+    this.observeVisibility();
+    this.start();
   }
 
   resize() {
@@ -60,10 +63,14 @@ class HeroParticleCanvas {
   }
 
   bindEvents() {
+    let resizeTimer;
     window.addEventListener('resize', () => {
-      this.resize();
-      this.createParticles();
-    });
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        this.resize();
+        this.createParticles();
+      }, 150);
+    }, { passive: true });
 
     const parent = this.canvas.parentElement;
 
@@ -72,42 +79,83 @@ class HeroParticleCanvas {
       this.mouse.x = e.clientX - rect.left;
       this.mouse.y = e.clientY - rect.top;
       this.mouse.active = true;
-    });
+    }, { passive: true });
 
     parent.addEventListener('mouseleave', () => {
       this.mouse.active = false;
       this.mouse.x = -1000;
       this.mouse.y = -1000;
-    });
+    }, { passive: true });
 
     parent.addEventListener('click', (e) => {
       const rect = this.canvas.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      const clickY = e.clientY - rect.top;
-
       this.ripples.push({
-        x: clickX,
-        y: clickY,
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
         radius: 0,
         maxRadius: 220,
         alpha: 0.8,
         speed: 4
       });
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        this.stop();
+      } else if (this.isVisible) {
+        this.start();
+      }
     });
   }
 
-  animate() {
-    this.ctx.clearRect(0, 0, this.width, this.height);
+  observeVisibility() {
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        this.isVisible = entry.isIntersecting;
+        if (this.isVisible && !document.hidden) {
+          this.start();
+        } else {
+          this.stop();
+        }
+      });
+    }, { threshold: 0.05 });
+    observer.observe(this.canvas.parentElement || this.canvas);
+  }
+
+  start() {
+    if (this.rafId !== null) return;
+    const tick = () => {
+      if (!this.isVisible || document.hidden) {
+        this.rafId = null;
+        return;
+      }
+      this.drawFrame();
+      this.rafId = requestAnimationFrame(tick);
+    };
+    this.rafId = requestAnimationFrame(tick);
+  }
+
+  stop() {
+    if (this.rafId !== null) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+    }
+  }
+
+  drawFrame() {
+    const ctx = this.ctx;
+    ctx.clearRect(0, 0, this.width, this.height);
 
     // Draw dark textured gradient mesh background
-    const bgGradient = this.ctx.createRadialGradient(
+    const bgGradient = ctx.createRadialGradient(
       this.width * 0.75, this.height * 0.4, 50,
       this.width / 2, this.height / 2, Math.max(this.width, this.height) * 0.8
     );
     bgGradient.addColorStop(0, 'rgba(40, 8, 16, 0.45)');
     bgGradient.addColorStop(1, 'rgba(7, 4, 6, 0.95)');
-    this.ctx.fillStyle = bgGradient;
-    this.ctx.fillRect(0, 0, this.width, this.height);
+    ctx.fillStyle = bgGradient;
+    ctx.fillRect(0, 0, this.width, this.height);
 
     // Update & draw ripples
     for (let r = this.ripples.length - 1; r >= 0; r--) {
@@ -120,70 +168,74 @@ class HeroParticleCanvas {
         continue;
       }
 
-      this.ctx.beginPath();
-      this.ctx.arc(rip.x, rip.y, rip.radius, 0, Math.PI * 2);
-      this.ctx.strokeStyle = `rgba(255, 26, 61, ${rip.alpha})`;
-      this.ctx.lineWidth = 2;
-      this.ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(rip.x, rip.y, rip.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(255, 26, 61, ${rip.alpha})`;
+      ctx.lineWidth = 2;
+      ctx.stroke();
     }
 
-    // Update & draw particles
-    for (let i = 0; i < this.particles.length; i++) {
+    const maxDist = 120;
+    const maxDistSq = maxDist * maxDist;
+    const mouseRadiusSq = this.mouse.radius * this.mouse.radius;
+    const count = this.particles.length;
+
+    // Update & draw particles (lightweight soft halo instead of expensive shadowBlur)
+    for (let i = 0; i < count; i++) {
       const p = this.particles[i];
 
       p.pulseAngle += p.pulseSpeed;
-      const currentAlpha = p.baseAlpha + Math.sin(p.pulseAngle) * 0.2;
+      const currentAlpha = Math.max(0.1, p.baseAlpha + Math.sin(p.pulseAngle) * 0.2);
 
       p.x += p.vx;
       p.y += p.vy;
 
-      // Bounce off boundaries
       if (p.x < 0 || p.x > this.width) p.vx *= -1;
       if (p.y < 0 || p.y > this.height) p.vy *= -1;
 
-      // Mouse attraction
       if (this.mouse.active) {
         const dx = this.mouse.x - p.x;
         const dy = this.mouse.y - p.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
+        const distSq = dx * dx + dy * dy;
 
-        if (dist < this.mouse.radius) {
+        if (distSq > 0 && distSq < mouseRadiusSq) {
+          const dist = Math.sqrt(distSq);
           const force = (this.mouse.radius - dist) / this.mouse.radius;
           p.x += (dx / dist) * force * 1.5;
           p.y += (dy / dist) * force * 1.5;
         }
       }
 
-      // Draw particle core
-      this.ctx.beginPath();
-      this.ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      this.ctx.fillStyle = `${p.colorPrefix}${Math.max(0.1, currentAlpha)})`;
-      this.ctx.shadowBlur = 10;
-      this.ctx.shadowColor = `${p.colorPrefix}0.9)`;
-      this.ctx.fill();
-      this.ctx.shadowBlur = 0;
+      // Soft outer glow
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius * 2.2, 0, Math.PI * 2);
+      ctx.fillStyle = `${p.colorPrefix}${(currentAlpha * 0.22).toFixed(3)})`;
+      ctx.fill();
 
-      // Draw connections
-      for (let j = i + 1; j < this.particles.length; j++) {
+      // Particle core
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `${p.colorPrefix}${currentAlpha.toFixed(3)})`;
+      ctx.fill();
+
+      // Connections (squared distance pre-check avoids unnecessary sqrt)
+      for (let j = i + 1; j < count; j++) {
         const p2 = this.particles[j];
         const dx = p.x - p2.x;
         const dy = p.y - p2.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        const maxDist = 120;
+        const distSq = dx * dx + dy * dy;
 
-        if (dist < maxDist) {
-          const lineAlpha = (1 - dist / maxDist) * 0.25;
-          this.ctx.beginPath();
-          this.ctx.moveTo(p.x, p.y);
-          this.ctx.lineTo(p2.x, p2.y);
-          this.ctx.strokeStyle = `rgba(230, 0, 35, ${lineAlpha})`;
-          this.ctx.lineWidth = 0.8;
-          this.ctx.stroke();
+        if (distSq < maxDistSq) {
+          const lineAlpha = (1 - Math.sqrt(distSq) / maxDist) * 0.25;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = `rgba(230, 0, 35, ${lineAlpha.toFixed(3)})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
         }
       }
     }
-
-    requestAnimationFrame(() => this.animate());
   }
 }
 
@@ -196,16 +248,15 @@ function initInteractiveGrowthChart() {
     const rect = chartContainer.getBoundingClientRect();
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
-    
+
     chartContainer.style.transform = `perspective(1000px) rotateY(${x * 0.03}deg) rotateX(${-y * 0.03}deg) translateY(-8px)`;
-  });
+  }, { passive: true });
 
   chartContainer.addEventListener('mouseleave', () => {
     chartContainer.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(0px)';
-  });
+  }, { passive: true });
 }
 
-// Initialize when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
   new HeroParticleCanvas('hero-canvas');
   initInteractiveGrowthChart();

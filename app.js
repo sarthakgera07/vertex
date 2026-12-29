@@ -10,7 +10,37 @@ document.addEventListener('DOMContentLoaded', () => {
   initForms();
   initSmoothScroll();
   initAccordions();
+  initLazyMaps();
 });
+
+/* Lazy-load Google Maps iframes only when approaching viewport */
+function initLazyMaps() {
+  const lazyIframes = document.querySelectorAll('iframe[data-src]');
+  if (!lazyIframes.length) return;
+
+  const loadIframe = (el) => {
+    if (el.dataset.src && !el.src) {
+      el.src = el.dataset.src;
+      el.removeAttribute('data-src');
+    }
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    lazyIframes.forEach(loadIframe);
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        loadIframe(entry.target);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '300px 0px' });
+
+  lazyIframes.forEach((iframe) => observer.observe(iframe));
+}
 
 /* 0. Accordion Toggle Logic */
 function initAccordions() {
