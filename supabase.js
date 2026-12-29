@@ -38,5 +38,10 @@ async function submitInquiry(data, source) {
     throw new Error(`Supabase error: ${err}`);
   }
 
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: 'form_submission_success'
+  });
+
   return true;
 }

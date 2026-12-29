@@ -305,6 +305,7 @@ function initForms() {
   const forms = document.querySelectorAll('form');
 
   forms.forEach(form => {
+    if (form.hasAttribute('onsubmit')) return;
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       
